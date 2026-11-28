@@ -1,0 +1,82 @@
+# Deploy — glossary.sigitadi.id
+
+Target: repo https://github.com/sisigitadi/glossary, live di
+https://glossary.sigitadi.id via GitHub Pages.
+
+## Prasyarat
+
+- Akun GitHub `sisigitadi` dengan akses tulis ke repo `sisigitadi/glossary`.
+- Domain `sigitadi.id` dengan akses DNS (untuk CNAME `glossary`).
+- Repo ini sudah berisi `CNAME` (isi: `glossary.sigitadi.id`) dan `.nojekyll`.
+
+## 1. Push ke GitHub (pertama kali)
+
+```bash
+cd glossary-deploy
+git init
+git add .
+git commit -m "Glosarium Catatan Lapangan v1.0 — 1.410 entri, ID/EN"
+git branch -M main
+git remote add origin https://github.com/sisigitadi/glossary.git
+git push -u origin main
+```
+
+Update berikutnya: edit file, lalu `git add . && git commit -m "..." && git push`.
+
+## 2. Aktifkan GitHub Pages
+
+1. Buka https://github.com/sisigitadi/glossary/settings/pages
+2. **Build and deployment → Source:** Deploy from a branch
+3. **Branch:** `main`, folder `/ (root)`, Save
+4. Tunggu 1–3 menit sampai Pages selesai build. Status terlihat di tab
+   Actions / di halaman Pages yang sama.
+5. **Custom domain:** isi `glossary.sigitadi.id`, Save. GitHub akan
+   memverifikasi CNAME dan menerbitkan sertifikat HTTPS otomatis
+   (centang "Enforce HTTPS" setelah sertifikat aktif).
+
+## 3. DNS di sigitadi.id
+
+Tambahkan record ini di penyedia DNS domain (tempat `sigitadi.id` dibeli):
+
+| Type | Host/Name | Value | TTL |
+|---|---|---|---|
+| CNAME | `glossary` | `sisigitadi.github.io` | 3600 |
+
+- Jangan buat record A untuk `glossary` — CNAME saja sudah cukup.
+- Hapus record CNAME/A lama untuk `glossary` bila ada, supaya tidak konflik.
+- Propagasi DNS biasanya 5–30 menit, kadang sampai beberapa jam.
+  Cek dengan: `dig glossary.sigitadi.id +short` atau
+  `nslookup glossary.sigitadi.id` — harus mengarah ke `sisigitadi.github.io`.
+
+## 4. Verifikasi live
+
+1. Buka https://glossary.sigitadi.id — sampul "Catatan Lapangan · Edisi Lengkap"
+   harus muncul, dengan pemilih ID/EN dan © sigitadi.id - 2026.
+2. Buka buku, cari `RAG`, `Data Mesh`, dan `Semantic Layer` — ketiganya harus
+   membuka spec sheet.
+3. Cek penghitung "Menampilkan X dari 1.410".
+4. Pasang satu pita, tulis satu catatan, tutup tab, buka lagi — pita dan
+   catatan harus masih ada (localStorage).
+5. Ganti bahasa ke EN di sampul — seluruh UI harus berubah ke Inggris.
+
+## 5. Update konten setelah live
+
+1. Perbarui `data/entries_all.json` dan bangun ulang `index.html`
+   (saat ini dibangun lewat Muse dari dataset yang sama).
+2. Commit + push ke `main`. GitHub Pages men-deploy ulang otomatis.
+3. Cek lagi langkah verifikasi di atas. Tidak perlu ubah DNS atau Pages
+   kecuali ganti domain/branch.
+
+## Troubleshooting
+
+- **404 di glossary.sigitadi.id:** Pages belum aktif / branch salah.
+  Cek Settings → Pages, pastikan Source = main / root, dan Actions hijau.
+- **Domain tidak terverifikasi:** CNAME di repo harus persis
+  `glossary.sigitadi.id`, dan record DNS CNAME `glossary` harus ada.
+- **Sertifikat HTTPS belum aktif:** tunggu sampai 1 jam setelah DNS
+  terpropagasi, lalu centang "Enforce HTTPS" di Settings → Pages.
+- **Tampilan lama setelah update:** hard refresh (`Ctrl+Shift+R`) atau
+  bersihkan cache — file `index.html` tidak di-cache lama oleh Pages,
+  tapi browser bisa menyimpan versi lama.
+- **Pita/catatan hilang di perangkat lain:** itu normal — localStorage
+  per browser/perangkat, bukan akun (lihat README → Batasan).
