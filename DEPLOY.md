@@ -52,6 +52,10 @@ Tambahkan record ini di penyedia DNS domain (tempat `sigitadi.id` dibeli):
 
 1. Buka https://glossary.sigitadi.id — sampul "Catatan Lapangan · Edisi Lengkap"
    harus muncul, dengan pemilih ID/EN dan © sigitadi.id - 2026.
+   Di sampul harus terlihat **logo** (buku memo kraft huruf G) dan judul
+   dengan nama lengkap "Artificial Intelligence, Machine Learning" —
+   bukan singkatan "AI, ML". Logo yang sama tampil di header setelah
+   buku dibuka, dan judul header ikut berubah saat bahasa diganti ID/EN.
 2. Buka buku, cari `RAG`, `Data Mesh`, dan `Semantic Layer` — ketiganya harus
    membuka spec sheet.
 3. Cek penghitung "Menampilkan X dari 1.410".
@@ -63,6 +67,11 @@ Tambahkan record ini di penyedia DNS domain (tempat `sigitadi.id` dibeli):
 
 1. Perbarui `data/entries_all.json` dan bangun ulang `index.html`
    (saat ini dibangun lewat Muse dari dataset yang sama).
+   **Ganti `index.html` secara utuh** dengan build terbaru — jangan
+   hanya menempel `<head>`/meta ke file lama. Itulah penyebab insiden
+   v1.0→v1.1: head ter-update, tetapi isi halaman (logo sampul, judul
+   nama lengkap) tertinggal di build lama. Sesuaikan hanya path aset
+   ke layout root repo (`assets/logo.png` → `logo.png`, favicon root).
 2. Commit + push ke `main`. GitHub Pages men-deploy ulang otomatis.
 3. Cek lagi langkah verifikasi di atas. Tidak perlu ubah DNS atau Pages
    kecuali ganti domain/branch.

@@ -1,5 +1,35 @@
 # Changelog
 
+## v1.1 — 2026-11-28 (audit & revisi deploy GitHub)
+
+Temuan audit: `index.html` di GitHub (`main`) ternyata masih build lama —
+yang terpasang dari deploy sebelumnya hanya `<head>`-nya saja. Isi halaman
+masih versi sebelum pemasangan logo & nama lengkap:
+
+- Logo tidak tampil di sampul maupun header (0 referensi `logo.png`).
+- Judul sampul masih disingkat "Glosarium AI, ML, Data Science, …" —
+  di `<h1>` sampul dan di kamus i18n ID & EN (`coverTitle`).
+
+Revisi di v1.1: `index.html` diganti utuh dengan build terbaru yang sama
+persis dengan versi live di Space Muse (bukan tempelan head):
+
+- Logo tampil di sampul buku dan di header setelah buku dibuka.
+- Artificial Intelligence & Machine Learning ditulis lengkap (tidak
+  disingkat) di: judul sampul ID/EN, judul & subjudul header (mengikuti
+  toggle ID/EN), `<title>`, meta description, OG/Twitter, teks di dalam
+  gambar `logo.png`, dan deskripsi di `og-image.png`. DS, DA, DE tetap
+  disingkat.
+- Kalimat meta sampul tanpa "ID / EN": "No. 0001–1410 · Buku 48 istilah"
+  (EN: "No. 0001–1410 · 48-term books"). Toggle bahasa tetap berfungsi.
+- Favicon lengkap di root repo: `favicon.ico`, 16/32/64/180/192/512.
+- README: judul memakai nama lengkap. DEPLOY: langkah verifikasi
+  ditambah cek logo sampul & nama lengkap, dan aturan mengganti
+  `index.html` secara utuh setiap update.
+
+File yang berubah di v1.1: `index.html`, `README.md`, `CHANGELOG.md`,
+`DEPLOY.md`. (`logo.png` & `og-image.png` versi nama lengkap sudah ada
+di repo dari commit sebelumnya dan tidak berubah.)
+
 ## v1.0 — 2026-11-28 (deploy pertama, glossary.sigitadi.id)
 
 - 1.410 entri, 62 kategori: 1.000 AI/ML (PDF handbook v2.0) + 226 DS/DA/DE +

@@ -4,23 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Glosarium Catatan Lapangan — Artificial Intelligence, Machine Learning, DS, DA &amp; DE</title>
-<meta name="description" content="1.410 istilah Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering — arti, konteks operasional, dan contoh sehari-hari dalam Bahasa Indonesia & Inggris.">
+<meta name="description" content="1.410 istilah Artificial Intelligence, Machine Learning, Data Science, Data Analytics &amp; Data Engineering — arti, konteks operasional, dan contoh sehari-hari dalam Bahasa Indonesia &amp; Inggris.">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Glosarium Catatan Lapangan">
-<meta property="og:title" content="Glosarium Catatan Lapangan — Artificial Intelligence, Machine Learning, DS, DA & DE">
-<meta property="og:description" content="1.410 istilah Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering — arti, konteks operasional, dan contoh sehari-hari dalam Bahasa Indonesia & Inggris.">
+<meta property="og:title" content="Glosarium Catatan Lapangan — Artificial Intelligence, Machine Learning, DS, DA &amp; DE">
+<meta property="og:description" content="1.410 istilah Artificial Intelligence, Machine Learning, Data Science, Data Analytics &amp; Data Engineering — arti, konteks operasional, dan contoh sehari-hari dalam Bahasa Indonesia &amp; Inggris.">
 <meta property="og:url" content="https://glossary.sigitadi.id/">
 <meta property="og:image" content="https://glossary.sigitadi.id/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Glosarium Catatan Lapangan — buku memo kraft dengan huruf G dan stempel EDISI LENGKAP">
+<meta property="og:image:alt" content="Glosarium Catatan Lapangan — buku memo kraft huruf G, stempel Edisi Lengkap">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Glosarium Catatan Lapangan — Artificial Intelligence, Machine Learning, DS, DA & DE">
-<meta name="twitter:description" content="1.410 istilah Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering — arti, konteks operasional, dan contoh sehari-hari dalam Bahasa Indonesia & Inggris.">
+<meta name="twitter:title" content="Glosarium Catatan Lapangan — Artificial Intelligence, Machine Learning, DS, DA &amp; DE">
+<meta name="twitter:description" content="1.410 istilah Artificial Intelligence, Machine Learning, Data Science, Data Analytics &amp; Data Engineering — arti, konteks operasional, dan contoh sehari-hari dalam Bahasa Indonesia &amp; Inggris.">
 <meta name="twitter:image" content="https://glossary.sigitadi.id/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,6 +52,11 @@ h1,h2,h3,.lbl{font-family:Jost,system-ui,sans-serif}.mono{font-family:"IBM Plex 
 .book-cover .copyline{font-family:Jost,sans-serif;font-weight:600;font-size:17px;color:#241A0E;margin-top:14px}
 .book-cover .copyline sup{font-size:.62em;vertical-align:super}
 .book-cover .copyline a{color:#241A0E;text-decoration:underline;text-underline-offset:3px}
+.cover-logo{display:block;width:186px;max-width:64%;height:auto;border:1.5px solid #241A0E;background:#FAF3E3;margin:0 0 16px;box-shadow:4px 5px 0 rgba(36,26,14,.18)}
+.brand{display:flex;gap:14px;align-items:center}
+.brand-logo{width:64px;height:64px;object-fit:contain;background:#FAF3E3;border:1.5px solid #241A0E;flex:0 0 auto;display:block}
+.brand-text{min-width:0}
+@media(max-width:640px){.cover-logo{width:146px}.brand-logo{width:52px;height:52px}.brand{gap:10px}}
 .staples{position:absolute;left:8px;top:18px;display:flex;flex-direction:column;gap:44px}.staples i{width:9px;height:9px;border-radius:50%;background:var(--kraft-deep);display:block}
 .stamp{display:inline-block;border:2.5px solid var(--orange-text);color:var(--orange-text);font-family:Jost,sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px;padding:6px 10px;border-radius:4px;background:rgba(250,246,236,.55);transform:rotate(-3deg);line-height:1.35;text-align:center}
 .page-shadow{height:14px;background:repeating-linear-gradient(90deg,#EFE7D2 0 3px,#E2D8BE 3px 4px);border:1px solid var(--rule);border-top:none}
@@ -168,6 +173,83 @@ footer.site sup{font-size:.62em;vertical-align:super}
 footer.site a{color:#241A0E;text-decoration:underline;text-underline-offset:3px}
 footer.site .credit{font-size:13.5px;color:#3A2A18;margin-top:6px}
 footer.site .credit a{font-size:13.5px}
+/* ===== Perbaikan tampilan mobile (semua mode) =====
+   Akar masalah: toolbar lengket menumpuk 3 baris dan menjepit pencarian,
+   stempel/kolom tabel patah di tengah, dan tombol navigasi membungkus
+   tidak rata. Blok ini menata ulang semuanya di layar sempit. */
+.legend-stamp{white-space:nowrap}
+.row>span{min-width:0}
+.row .term,.row .full{overflow-wrap:break-word}
+@media(max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 10px 32px}
+  /* toolbar: pencarian satu baris penuh, kontrol bahasa/pita/tutup satu baris di bawahnya */
+  .toolbar{padding:8px 0}
+  .toolbar-in{padding:0 10px;gap:6px}
+  .searchbox{flex:1 1 100%;gap:6px}
+  .searchbox input{min-width:0}
+  #nojump{width:70px!important;flex:0 0 70px}
+  #goNo{white-space:nowrap;padding:9px 10px}
+  .langseg button{padding:8px 12px}
+  #pitaBtn{flex:1 1 auto}
+  [id^="view-"]{scroll-margin-top:118px}
+  /* panel & saring */
+  .panel-head{padding:9px 12px}
+  .panel-body{padding:12px}
+  .ctl-group{padding:10px 12px}
+  .filters{gap:5px}
+  .filters .chip{flex:1 1 auto;text-align:center}
+  .azrail{gap:5px}
+  .azrail button{flex:1 1 30px}
+  #paperSeg button{flex:1 1 auto}
+  /* sampul dalam: tabel edisi tidak patah di tengah */
+  .sd-grid{gap:14px}
+  table.edisi{font-size:13.5px}
+  table.edisi td,table.edisi th{padding:6px 4px}
+  table.edisi td.mono{white-space:nowrap;font-size:12.5px}
+  table.edisi td:first-child{width:58px}
+  /* tab mode: lebar rata, 3 + 2 */
+  .mode-tabs{gap:5px}
+  .mode-tab{flex:1 1 31%;padding:10px 6px;text-align:center}
+  /* baris indeks & kategori: nomor ramping, kepanjangan pindah baris, stempel kompak */
+  .row{grid-template-columns:56px 1fr auto;gap:8px;padding:10px 4px}
+  .row .no{font-size:11.5px;white-space:nowrap}
+  .row .term{font-size:16.5px}
+  .row .full{display:block;font-size:13.5px;margin-top:1px}
+  .row .def{font-size:14.5px}
+  .dom-badge{font-size:10px;padding:2px 5px;letter-spacing:.04em}
+  .ribbon-btn{min-width:40px;min-height:40px}
+  /* banner kategori aktif */
+  .cat-banner .btn{flex:1 1 100%}
+  /* mode kategori: barisnya memakai .row yang sama dengan indeks — tegaskan tataannya di sini */
+  #catList .row{grid-template-columns:56px 1fr auto;gap:8px}
+  #catList .row .term{font-size:16px;overflow-wrap:break-word}
+  #catList .row .no{font-size:11.5px;white-space:nowrap}
+  /* pager & navigasi: info halaman jadi baris sendiri di atas, tombol sejajar */
+  .pager,.mini-pager{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .pager .mono,.mini-pager .mono{grid-column:1/-1;order:-1;text-align:center}
+  .pager .btn,.mini-pager .btn{width:100%}
+  .book-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #bookOpenDetail{grid-column:1/-1;order:-1}
+  .book-nav .btn{width:100%;padding:9px 8px}
+  #view-buku .booksel{flex:1 1 100%}
+  /* lembar buku 48 */
+  .sheet{padding:14px;min-height:0}
+  .sheet h3{font-size:19px}
+  /* spec-sheet: kepala menumpuk rapi, stempel jadi baris sendiri */
+  .spec-head{flex-direction:column;padding:14px}
+  .spec-head>div:last-child{flex-direction:row!important;align-items:center!important;align-self:flex-start}
+  .spec-main{padding:12px 14px}
+  .spec-row{padding:8px 0}
+  .margin-col{padding:14px}
+  /* flashcard & kuis */
+  #fcTerm{font-size:clamp(22px,6.5vw,30px)}
+  #quizQ{font-size:19px}
+  /* sampul tertutup */
+  #coverClosed{padding:18px 10px}
+  .book-cover{padding:26px 18px 22px}
+  .staples{gap:30px}
+}
 @media print{
   header.top,.toolbar,.mode-tabs,.no-print,#coverClosed,.modal{display:none!important}
   body{background:#fff} .spec,.panel{break-inside:avoid}
@@ -188,8 +270,9 @@ footer.site .credit a{font-size:13.5px}
     <div class="book-cover" id="bookCoverEl">
       <div class="staples" aria-hidden="true"><i></i><i></i><i></i></div>
       <div style="padding-left:16px">
+        <img class="cover-logo" src="logo.png" alt="Logo Glosarium Catatan Lapangan — buku memo kraft huruf G dengan stempel Edisi Lengkap" width="1600" height="1600">
         <div class="kicker" data-i18n="coverKicker">Catatan Lapangan · Edisi Lengkap</div>
-        <h1 data-i18n="coverTitle">Glosarium AI, ML, Data Science, Data Analytics &amp; Data Engineering</h1>
+        <h1 data-i18n="coverTitle">Glosarium Artificial Intelligence, Machine Learning, Data Science, Data Analytics &amp; Data Engineering</h1>
         <p data-i18n="coverSub">1.410 istilah dalam Bahasa Indonesia &amp; Inggris — arti, konteks operasional, dan contoh pakai sehari-hari. Disusun seperti buku memo: spec-sheet bernomor, edisi &amp; stempel, pita penanda, catatan pinggir.</p>
         <span class="stamp" data-i18n="coverStamp">Edisi 1.410 istilah<br>62 kategori · 6 bidang</span>
         <div class="cover-lang">
@@ -203,7 +286,7 @@ footer.site .credit a{font-size:13.5px}
         <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn primary" id="openBookBtn" type="button" data-i18n="openBook">Buka Buku</button>
         </div>
-        <p class="mono" style="font-size:12.5px;margin-top:16px" data-i18n="coverMeta">No. 0001–1410 · Buku 48 istilah · ID / EN</p>
+        <p class="mono" style="font-size:12.5px;margin-top:16px" data-i18n="coverMeta">No. 0001–1410 · Buku 48 istilah</p>
         <div class="copyline"><sup>©</sup> <a href="https://sigitadi.id" target="_blank" rel="noopener">sigitadi.id</a> - 2026</div>
       </div>
     </div>
@@ -212,6 +295,16 @@ footer.site .credit a{font-size:13.5px}
 </div>
 
 <div id="app" hidden>
+
+<header class="top">
+  <div class="top-in brand">
+    <img class="brand-logo" src="logo.png" alt="Logo Glosarium Catatan Lapangan — buku memo kraft huruf G dengan stempel Edisi Lengkap" width="1600" height="1600">
+    <div class="brand-text">
+      <h1 data-i18n="headTitle">Glosarium Catatan Lapangan — Artificial Intelligence, Machine Learning, DS, DA &amp; DE</h1>
+      <p class="sub" data-i18n="headDesc">1.410 istilah Artificial Intelligence, Machine Learning, Data Science, Data Analytics &amp; Data Engineering — arti, konteks operasional, dan contoh sehari-hari dalam Bahasa Indonesia &amp; Inggris.</p>
+    </div>
+  </div>
+</header>
 
 <div class="toolbar" role="region" aria-label="Toolbar">
   <div class="toolbar-in">
@@ -330,8 +423,8 @@ footer.site .credit a{font-size:13.5px}
       <button class="btn" id="bookNext" type="button" data-i18n="nextPageBtn">Halaman Berikutnya →</button>
     </div>
     <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn" id="printBook" type="button" data-i18n="printBook">Cetak Buku Ini (48 istilah)</button>
-      <span style="font-size:14px;align-self:center" data-i18n="printNote">Tombol ini menyiapkan area cetak di bawah halaman — lalu pakai menu Print di browser kamu.</span>
+      <button class="btn" id="printBook" type="button" data-i18n="printBook">Unduh Buku Ini (48 istilah)</button>
+      <span style="font-size:14px;align-self:center" data-i18n="printNote">Tombol ini mengunduh buku yang sedang dipilih sebagai satu file HTML — bisa dibuka atau dicetak dari perangkatmu kapan saja.</span>
     </div>
     <div id="tocEl" style="margin-top:16px"></div>
     <div class="mini-pager no-print">
@@ -428,8 +521,8 @@ var byNo={}; ENTS.forEach(function(e){byNo[e.no]=e});
 var catById={}; CATS.forEach(function(c){catById[c.id]=c});
 
 var I18N={
-id:{coverKicker:"Catatan Lapangan · Edisi Lengkap",coverTitle:"Glosarium AI, ML, Data Science, Data Analytics & Data Engineering",coverSub:"1.410 istilah dalam Bahasa Indonesia & Inggris — arti, konteks operasional, dan contoh pakai sehari-hari. Disusun seperti buku memo: spec-sheet bernomor, edisi & stempel, pita penanda, catatan pinggir.",coverStamp:"Edisi 1.410 istilah<br>62 kategori · 6 bidang",coverMeta:"No. 0001–1410 · Buku 48 istilah · ID / EN",openBook:"Buka Buku",langLabel:"Bahasa",langAuto:"Bahasa awal mengikuti setelan browser / perangkatmu — pilih di sini, dan bisa diganti lagi kapan saja di toolbar.",closeBook:"Tutup Buku",headSub:"1.410 istilah — 1.000 AI/ML asli, 226 DS/DA/DE, dan 184 istilah baru hasil riset mendalam (Google ML Glossary, KDnuggets, IBM, Azure, The Data Community).",searchPh:"Cari di Indeks — ketik istilah, kepanjangan, atau arti…  ( / atau Ctrl+K )",noPh:"No.",go:"Ke No.",myRibbons:"Pita Saya",filterTitle:"Saring & Tampilan",fieldLabel:"Bidang",typeLabel:"Jenis",clearCat:"✕ Lihat Semua (1410)",paperLabel:"Kertas:",paperRuled:"Bergaris",paperDots:"Titik-titik",paperPlainOpt:"Polos",plainPaper:"Kertas Polos",insideCover:"Sampul Dalam",collapse:"Tutup",expand:"Buka",howTo:"Cara memakai buku ini",how1:"Cari lewat “Cari di Indeks”, rel A–Z, atau lompat No. 1–1410.",how2:"Klik istilah untuk membuka spec-sheet 01–08.",how3:"Selipkan pita (🔖) dan tulis Catatan Pinggir — keduanya tersimpan.",how4:"Mode Buku 48: geser halaman dengan tombol, swipe, atau panah ← →.",how5:"Ganti bahasa ID / EN kapan saja di toolbar atas.",persistTitle:"Tersimpan di browser ini.",persistText:"Catatan dan pita tersimpan di browser ini dan tetap ada saat kamu tutup dan buka lagi.",savedCounts:"Tersimpan:",exportBtn:"Ekspor Catatan & Pita (JSON)",importBtn:"Impor",clearBtn:"Hapus Semua Data Tersimpan",legend:"Legenda stempel & bidang",legAI:"Kecerdasan buatan & sistem AI",legML:"Machine learning & pelatihan model",legDS:"Data Science",legDA:"Data Analytics",legDE:"Data Engineering",legNew:"184 istilah baru No. 1227–1410 (Kategori 58–62)",analyticsBox:"Kotak referensi — 4 jenis analitik",an1t:"Deskriptif",an1:"apa yang sudah terjadi?",an2t:"Diagnostik",an2:"kenapa itu terjadi?",an3t:"Prediktif",an3:"apa yang mungkin terjadi?",an4t:"Preskriptif",an4:"apa yang sebaiknya dilakukan?",editionTable:"Tabel edisi",pickHint:"Klik stempel bidang atau baris edisi untuk menyaring indeks · klik nama jenis analitik untuk membuka spec-sheet istilahnya.",tabIndex:"Indeks",tabBook:"Buku 48",tabQuiz:"Kuis Cepat",tabCats:"Kategori",prev:"← Sebelumnya",next:"Berikutnya →",pickBook:"Pilih buku:",prevPageBtn:"← Halaman Sebelumnya",nextPageBtn:"Halaman Berikutnya →",openSpec:"Buka Spec-sheet Halaman Ini",printBook:"Cetak Buku Ini (48 istilah)",printNote:"Tombol ini menyiapkan area cetak di bawah halaman — lalu pakai menu Print di browser kamu.",meaning:"Arti",context:"Konteks Operasional",example:"Contoh",reveal:"Lihat Arti",nextCard:"Kartu Berikutnya",fcOpen:"Buka Spec-sheet Kartu Ini",quizOpen:"Lihat Spec-sheet Istilah Ini",nextQ:"Soal Berikutnya",catsIntro:"62 kategori — setiap kategori kini berlabel bidang. Klik kategori untuk memfilter indeks.",backIndex:"← Kembali ke Indeks",confirmTitle:"Hapus semua data tersimpan?",confirmText:"Semua pita dan catatan pinggir yang tersimpan di browser ini akan dihapus. Tindakan ini tidak bisa dibatalkan.",cancel:"Batal",confirmDelete:"Ya, Hapus",credit:"Terinspirasi sistem buku memo Field Notes",showing:"Menampilkan",of:"dari",all:"Semua",book:"Buku",page:"Hal.",of48:"dari 48",firstPage:"Sudah di halaman pertama buku ini.",lastPage:"Sudah di halaman terakhir buku ini.",specTerm:"Istilah",specAlso:"Juga Dikenal",specField:"Bidang",specEdition:"Edisi / Kategori",specType:"Jenis",specMeaning:"Arti",specContext:"Konteks Operasional",specExample:"Contoh",specSource:"Sumber",marginNotes:"Catatan Pinggir",notePh:"Tulis catatanmu untuk istilah ini…",noteSaved:"Catatan tersimpan otomatis di browser ini.",backBtn:"← Kembali",quizQPre:"Apa arti istilah ini?",correct:"Benar!",wrong:"Belum tepat. Jawaban benar:",score:"Skor",emptyPita:"Belum ada pita. Klik 🔖 pada istilah untuk menyelipkannya di sini.",storageBlocked:"Penyimpanan browser diblokir di sesi ini — pita & catatan hanya tersimpan selama halaman ini dibuka.",importOk:"Impor selesai. Pita & catatan diperbarui.",importBad:"Berkas impor tidak valid.",toc:"Daftar isi buku ini",catTerms:"istilah",handbookSrc:"The AI Engineer's Handbook v2.0 (2026)",newSrc:"Riset mendalam 2026"},
-en:{coverKicker:"Field Notes · Complete Edition",coverTitle:"Glossary of AI, ML, Data Science, Data Analytics & Data Engineering",coverSub:"1,410 terms in Indonesian & English — meaning, operational context, and everyday examples. Built like a memo book: numbered spec-sheets, editions & stamps, bookmark ribbons, margin notes.",coverStamp:"1,410-term edition<br>62 categories · 6 fields",coverMeta:"No. 0001–1410 · 48-term books · ID / EN",openBook:"Open the Book",langLabel:"Language",langAuto:"Starts in your browser / device language — pick here, and change it anytime in the toolbar.",closeBook:"Close the Book",headSub:"1,410 terms — the original 1,000 AI/ML, 226 DS/DA/DE, and 184 new terms from deep research (Google ML Glossary, KDnuggets, IBM, Azure, The Data Community).",searchPh:"Search the Index — type a term, expansion, or meaning…  ( / or Ctrl+K )",noPh:"No.",go:"Go to No.",myRibbons:"My Ribbons",filterTitle:"Filter & Display",fieldLabel:"Field",typeLabel:"Type",clearCat:"✕ Show All (1410)",paperLabel:"Paper:",paperRuled:"Ruled",paperDots:"Dot grid",paperPlainOpt:"Plain",plainPaper:"Plain Paper",insideCover:"Inside Cover",collapse:"Collapse",expand:"Expand",howTo:"How to use this book",how1:"Search via “Search the Index”, the A–Z rail, or jump to No. 1–1410.",how2:"Click a term to open its 01–08 spec-sheet.",how3:"Slip in a ribbon (🔖) and write Margin Notes — both are saved.",how4:"48-Term Book mode: turn pages with the buttons, swipe, or the ← → arrow keys.",how5:"Switch ID / EN any time from the top toolbar.",persistTitle:"Saved in this browser.",persistText:"Notes and ribbons are saved in this browser and stay there when you close and reopen the page.",savedCounts:"Saved:",exportBtn:"Export Notes & Ribbons (JSON)",importBtn:"Import",clearBtn:"Delete All Saved Data",legend:"Stamp & field legend",legAI:"Artificial intelligence & AI systems",legML:"Machine learning & model training",legDS:"Data Science",legDA:"Data Analytics",legDE:"Data Engineering",legNew:"184 new terms No. 1227–1410 (Categories 58–62)",analyticsBox:"Reference box — 4 types of analytics",an1t:"Descriptive",an1:"what happened?",an2t:"Diagnostic",an2:"why did it happen?",an3t:"Predictive",an3:"what might happen?",an4t:"Prescriptive",an4:"what should we do?",editionTable:"Edition table",pickHint:"Click a field stamp or edition row to filter the index · click an analytics type name to open that term's spec-sheet.",tabIndex:"Index",tabBook:"Book of 48",tabQuiz:"Quick Quiz",tabCats:"Categories",prev:"← Previous",next:"Next →",pickBook:"Choose a book:",prevPageBtn:"← Previous Page",nextPageBtn:"Next Page →",openSpec:"Open This Page's Spec-sheet",printBook:"Print This Book (48 terms)",printNote:"This button prepares the print area at the bottom of the page — then use your browser's Print menu.",meaning:"Meaning",context:"Operational Context",example:"Example",reveal:"Show Meaning",nextCard:"Next Card",fcOpen:"Open This Card's Spec-sheet",quizOpen:"View This Term's Spec-sheet",nextQ:"Next Question",catsIntro:"62 categories — every category now carries a field label. Click a category to filter the index.",backIndex:"← Back to Index",confirmTitle:"Delete all saved data?",confirmText:"All ribbons and margin notes saved in this browser will be deleted. This cannot be undone.",cancel:"Cancel",confirmDelete:"Yes, Delete",credit:"Inspired by the Field Notes memo-book system",showing:"Showing",of:"of",all:"All",book:"Book",page:"Page",of48:"of 48",firstPage:"Already on the first page of this book.",lastPage:"Already on the last page of this book.",specTerm:"Term",specAlso:"Also Known As",specField:"Field",specEdition:"Edition / Category",specType:"Type",specMeaning:"Meaning",specContext:"Operational Context",specExample:"Example",specSource:"Source",marginNotes:"Margin Notes",notePh:"Write your note for this term…",noteSaved:"Notes save automatically in this browser.",backBtn:"← Back",quizQPre:"What does this term mean?",correct:"Correct!",wrong:"Not quite. The correct answer:",score:"Score",emptyPita:"No ribbons yet. Click 🔖 on a term to slip it in here.",storageBlocked:"Browser storage is blocked in this session — ribbons & notes are kept only while this page stays open.",importOk:"Import complete. Ribbons & notes updated.",importBad:"That import file is not valid.",toc:"Contents of this book",catTerms:"terms",handbookSrc:"The AI Engineer's Handbook v2.0 (2026)",newSrc:"Deep research 2026"}
+id:{coverKicker:"Catatan Lapangan · Edisi Lengkap",coverTitle:"Glosarium Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering",coverSub:"1.410 istilah dalam Bahasa Indonesia & Inggris — arti, konteks operasional, dan contoh pakai sehari-hari. Disusun seperti buku memo: spec-sheet bernomor, edisi & stempel, pita penanda, catatan pinggir.",coverStamp:"Edisi 1.410 istilah<br>62 kategori · 6 bidang",coverMeta:"No. 0001–1410 · Buku 48 istilah",openBook:"Buka Buku",langLabel:"Bahasa",langAuto:"Bahasa awal mengikuti setelan browser / perangkatmu — pilih di sini, dan bisa diganti lagi kapan saja di toolbar.",closeBook:"Tutup Buku",headTitle:"Glosarium Catatan Lapangan — Artificial Intelligence, Machine Learning, DS, DA & DE",headDesc:"1.410 istilah Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering — arti, konteks operasional, dan contoh sehari-hari dalam Bahasa Indonesia & Inggris.",headSub:"1.410 istilah — 1.000 AI/ML asli, 226 DS/DA/DE, dan 184 istilah baru hasil riset mendalam (Google ML Glossary, KDnuggets, IBM, Azure, The Data Community).",searchPh:"Cari di Indeks — ketik istilah, kepanjangan, atau arti…  ( / atau Ctrl+K )",noPh:"No.",go:"Ke No.",myRibbons:"Pita Saya",filterTitle:"Saring & Tampilan",fieldLabel:"Bidang",typeLabel:"Jenis",clearCat:"✕ Lihat Semua (1410)",paperLabel:"Kertas:",paperRuled:"Bergaris",paperDots:"Titik-titik",paperPlainOpt:"Polos",plainPaper:"Kertas Polos",insideCover:"Sampul Dalam",collapse:"Tutup",expand:"Buka",howTo:"Cara memakai buku ini",how1:"Cari lewat “Cari di Indeks”, rel A–Z, atau lompat No. 1–1410.",how2:"Klik istilah untuk membuka spec-sheet 01–08.",how3:"Selipkan pita (🔖) dan tulis Catatan Pinggir — keduanya tersimpan.",how4:"Mode Buku 48: geser halaman dengan tombol, swipe, atau panah ← →.",how5:"Ganti bahasa ID / EN kapan saja di toolbar atas.",persistTitle:"Tersimpan di browser ini.",persistText:"Catatan dan pita tersimpan di browser ini dan tetap ada saat kamu tutup dan buka lagi.",savedCounts:"Tersimpan:",exportBtn:"Ekspor Catatan & Pita (JSON)",importBtn:"Impor",clearBtn:"Hapus Semua Data Tersimpan",legend:"Legenda stempel & bidang",legAI:"Kecerdasan buatan & sistem AI",legML:"Machine learning & pelatihan model",legDS:"Data Science",legDA:"Data Analytics",legDE:"Data Engineering",legNew:"184 istilah baru No. 1227–1410 (Kategori 58–62)",analyticsBox:"Kotak referensi — 4 jenis analitik",an1t:"Deskriptif",an1:"apa yang sudah terjadi?",an2t:"Diagnostik",an2:"kenapa itu terjadi?",an3t:"Prediktif",an3:"apa yang mungkin terjadi?",an4t:"Preskriptif",an4:"apa yang sebaiknya dilakukan?",editionTable:"Tabel edisi",pickHint:"Klik stempel bidang atau baris edisi untuk menyaring indeks · klik nama jenis analitik untuk membuka spec-sheet istilahnya.",tabIndex:"Indeks",tabBook:"Buku 48",tabQuiz:"Kuis Cepat",tabCats:"Kategori",prev:"← Sebelumnya",next:"Berikutnya →",pickBook:"Pilih buku:",prevPageBtn:"← Halaman Sebelumnya",nextPageBtn:"Halaman Berikutnya →",openSpec:"Buka Spec-sheet Halaman Ini",printBook:"Unduh Buku Ini (48 istilah)",printNote:"Tombol ini mengunduh buku yang sedang dipilih sebagai satu file HTML — bisa dibuka atau dicetak dari perangkatmu kapan saja.",meaning:"Arti",context:"Konteks Operasional",example:"Contoh",reveal:"Lihat Arti",nextCard:"Kartu Berikutnya",fcOpen:"Buka Spec-sheet Kartu Ini",quizOpen:"Lihat Spec-sheet Istilah Ini",nextQ:"Soal Berikutnya",catsIntro:"62 kategori — setiap kategori kini berlabel bidang. Klik kategori untuk memfilter indeks.",backIndex:"← Kembali ke Indeks",confirmTitle:"Hapus semua data tersimpan?",confirmText:"Semua pita dan catatan pinggir yang tersimpan di browser ini akan dihapus. Tindakan ini tidak bisa dibatalkan.",cancel:"Batal",confirmDelete:"Ya, Hapus",credit:"Terinspirasi sistem buku memo Field Notes",showing:"Menampilkan",of:"dari",all:"Semua",book:"Buku",page:"Hal.",of48:"dari 48",firstPage:"Sudah di halaman pertama buku ini.",lastPage:"Sudah di halaman terakhir buku ini.",specTerm:"Istilah",specAlso:"Juga Dikenal",specField:"Bidang",specEdition:"Edisi / Kategori",specType:"Jenis",specMeaning:"Arti",specContext:"Konteks Operasional",specExample:"Contoh",specSource:"Sumber",marginNotes:"Catatan Pinggir",notePh:"Tulis catatanmu untuk istilah ini…",noteSaved:"Catatan tersimpan otomatis di browser ini.",backBtn:"← Kembali",quizQPre:"Apa arti istilah ini?",correct:"Benar!",wrong:"Belum tepat. Jawaban benar:",score:"Skor",emptyPita:"Belum ada pita. Klik 🔖 pada istilah untuk menyelipkannya di sini.",storageBlocked:"Penyimpanan browser diblokir di sesi ini — pita & catatan hanya tersimpan selama halaman ini dibuka.",importOk:"Impor selesai. Pita & catatan diperbarui.",importBad:"Berkas impor tidak valid.",toc:"Daftar isi buku ini",catTerms:"istilah",handbookSrc:"The AI Engineer's Handbook v2.0 (2026)",newSrc:"Riset mendalam 2026"},
+en:{coverKicker:"Field Notes · Complete Edition",coverTitle:"Glossary of Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering",coverSub:"1,410 terms in Indonesian & English — meaning, operational context, and everyday examples. Built like a memo book: numbered spec-sheets, editions & stamps, bookmark ribbons, margin notes.",coverStamp:"1,410-term edition<br>62 categories · 6 fields",coverMeta:"No. 0001–1410 · 48-term books",openBook:"Open the Book",langLabel:"Language",langAuto:"Starts in your browser / device language — pick here, and change it anytime in the toolbar.",closeBook:"Close the Book",headTitle:"Field Notes Glossary — Artificial Intelligence, Machine Learning, DS, DA & DE",headDesc:"1,410 terms in Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering — meaning, operational context, and everyday examples in Indonesian & English.",headSub:"1,410 terms — the original 1,000 AI/ML, 226 DS/DA/DE, and 184 new terms from deep research (Google ML Glossary, KDnuggets, IBM, Azure, The Data Community).",searchPh:"Search the Index — type a term, expansion, or meaning…  ( / or Ctrl+K )",noPh:"No.",go:"Go to No.",myRibbons:"My Ribbons",filterTitle:"Filter & Display",fieldLabel:"Field",typeLabel:"Type",clearCat:"✕ Show All (1410)",paperLabel:"Paper:",paperRuled:"Ruled",paperDots:"Dot grid",paperPlainOpt:"Plain",plainPaper:"Plain Paper",insideCover:"Inside Cover",collapse:"Collapse",expand:"Expand",howTo:"How to use this book",how1:"Search via “Search the Index”, the A–Z rail, or jump to No. 1–1410.",how2:"Click a term to open its 01–08 spec-sheet.",how3:"Slip in a ribbon (🔖) and write Margin Notes — both are saved.",how4:"48-Term Book mode: turn pages with the buttons, swipe, or the ← → arrow keys.",how5:"Switch ID / EN any time from the top toolbar.",persistTitle:"Saved in this browser.",persistText:"Notes and ribbons are saved in this browser and stay there when you close and reopen the page.",savedCounts:"Saved:",exportBtn:"Export Notes & Ribbons (JSON)",importBtn:"Import",clearBtn:"Delete All Saved Data",legend:"Stamp & field legend",legAI:"Artificial intelligence & AI systems",legML:"Machine learning & model training",legDS:"Data Science",legDA:"Data Analytics",legDE:"Data Engineering",legNew:"184 new terms No. 1227–1410 (Categories 58–62)",analyticsBox:"Reference box — 4 types of analytics",an1t:"Descriptive",an1:"what happened?",an2t:"Diagnostic",an2:"why did it happen?",an3t:"Predictive",an3:"what might happen?",an4t:"Prescriptive",an4:"what should we do?",editionTable:"Edition table",pickHint:"Click a field stamp or edition row to filter the index · click an analytics type name to open that term's spec-sheet.",tabIndex:"Index",tabBook:"Book of 48",tabQuiz:"Quick Quiz",tabCats:"Categories",prev:"← Previous",next:"Next →",pickBook:"Choose a book:",prevPageBtn:"← Previous Page",nextPageBtn:"Next Page →",openSpec:"Open This Page's Spec-sheet",printBook:"Download This Book (48 terms)",printNote:"This button downloads the selected book as a single HTML file — open or print it from your device any time.",meaning:"Meaning",context:"Operational Context",example:"Example",reveal:"Show Meaning",nextCard:"Next Card",fcOpen:"Open This Card's Spec-sheet",quizOpen:"View This Term's Spec-sheet",nextQ:"Next Question",catsIntro:"62 categories — every category now carries a field label. Click a category to filter the index.",backIndex:"← Back to Index",confirmTitle:"Delete all saved data?",confirmText:"All ribbons and margin notes saved in this browser will be deleted. This cannot be undone.",cancel:"Cancel",confirmDelete:"Yes, Delete",credit:"Inspired by the Field Notes memo-book system",showing:"Showing",of:"of",all:"All",book:"Book",page:"Page",of48:"of 48",firstPage:"Already on the first page of this book.",lastPage:"Already on the last page of this book.",specTerm:"Term",specAlso:"Also Known As",specField:"Field",specEdition:"Edition / Category",specType:"Type",specMeaning:"Meaning",specContext:"Operational Context",specExample:"Example",specSource:"Source",marginNotes:"Margin Notes",notePh:"Write your note for this term…",noteSaved:"Notes save automatically in this browser.",backBtn:"← Back",quizQPre:"What does this term mean?",correct:"Correct!",wrong:"Not quite. The correct answer:",score:"Score",emptyPita:"No ribbons yet. Click 🔖 on a term to slip it in here.",storageBlocked:"Browser storage is blocked in this session — ribbons & notes are kept only while this page stays open.",importOk:"Import complete. Ribbons & notes updated.",importBad:"That import file is not valid.",toc:"Contents of this book",catTerms:"terms",handbookSrc:"The AI Engineer's Handbook v2.0 (2026)",newSrc:"Deep research 2026"}
 };
 var DOMAINS=["AI","ML","AI & ML","Data Science","Data Analytics","Data Engineering"];
 var TYPES=["Concept","Method","Tool","Metric","Dataset"];
@@ -607,8 +700,10 @@ function turnPage(dir){
 function reducedMotion(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}
 function buildPrintBook(){
   var book=BOOKS[state.bookIdx];
-  $('printArea').innerHTML='<h2>'+t('book')+' '+(state.bookIdx+1)+'</h2>'+book.map(function(e){return '<div class="spec" style="margin-top:10px;padding:12px"><strong>No. '+e.no+' · '+esc(e.term)+'</strong> — '+esc(full(e))+'<br>'+esc(e.domain)+' · Kat. '+e.category_id+'<br>'+esc(arti(e))+'<br><em>'+esc(contoh(e))+'</em></div>'}).join('');
-  $('printArea').style.display='block';window.scrollTo({top:document.body.scrollHeight});
+  var rows=book.map(function(e){return '<div style="border:1.5px solid #1B1712;margin-top:10px;padding:12px"><strong>No. '+e.no+' · '+esc(e.term)+'</strong> — '+esc(full(e))+'<br>'+esc(e.domain)+' · Kat. '+e.category_id+'<br>'+esc(arti(e))+'<br><em>'+esc(contoh(e))+'</em></div>'}).join('');
+  var doc='<!DOCTYPE html><html lang="'+state.lang+'"><head><meta charset="UTF-8"><title>'+t('book')+' '+(state.bookIdx+1)+'</title></head><body style="font-family:Georgia,serif;max-width:760px;margin:24px auto;padding:0 16px;color:#1B1712"><h2>'+t('book')+' '+(state.bookIdx+1)+'</h2>'+rows+'</body></html>';
+  var blob=new Blob([doc],{type:'text/html'});var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download='buku-48-'+(state.bookIdx+1)+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000);
 }
 /* ---------- cats / pita ---------- */
 function renderCats(){

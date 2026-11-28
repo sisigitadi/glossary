@@ -1,4 +1,4 @@
-# Glosarium Catatan Lapangan — AI, ML, DS, DA & DE
+# Glosarium Catatan Lapangan — Artificial Intelligence, Machine Learning, DS, DA & DE
 
 Glosarium interaktif 1.410 istilah AI, Machine Learning, Data Science, Data Analytics,
 dan Data Engineering, dalam Bahasa Indonesia dan Inggris. Tema Catatan Lapangan
