@@ -1,0 +1,58 @@
+id,category_en,domain,reason
+1,Core AI and learning paradigms,AI & ML,inti AI dan cara mesin belajar
+2,Probability and statistics,ML,dasar statistika untuk ML
+3,Linear algebra and numerical methods,ML,matematika dasar ML
+4,Optimization and AutoML,ML,optimasi pelatihan model
+5,Classical supervised learning,ML,model supervised klasik
+6,Unsupervised learning and feature engineering,ML,clustering & fitur tanpa label
+7,Classification and ranking metrics,ML,metrik evaluasi klasifikasi
+8,"Regression, validation and experimentation",ML,"regresi, validasi & eksperimen"
+9,Neural network architectures,ML,arsitektur jaringan saraf
+10,"Deep-learning layers, activations and regularization",ML,lapisan & regularisasi deep learning
+11,Distributed training and scaling,ML,pelatihan terdistribusi & skala
+12,Generative modeling and representation learning,AI,model generatif
+13,NLP fundamentals,AI,pemrosesan bahasa alami
+14,Transformers and LLM architecture,AI,transformer & LLM
+15,"LLM prompting, adaptation and alignment",AI,prompting & penyelarasan LLM
+16,"Retrieval, search, embeddings and RAG",AI,retrieval & RAG untuk LLM
+17,Computer vision and 3D,AI,computer vision
+18,"Speech, audio and multimodal AI",AI,"suara, audio & multimodal"
+19,Reinforcement learning and agents,AI,reinforcement learning & agen
+20,"Data engineering, databases and formats",ML,data untuk ML
+21,"MLOps, serving and observability",ML,MLOps & serving model
+22,"Cloud, containers and orchestration",ML,infrastruktur cloud untuk ML
+23,"Distributed systems, networking and agent APIs",ML,sistem terdistribusi untuk ML
+24,"Hardware, accelerators and performance",ML,hardware akselerator ML
+25,"Security, identity and software supply chain",AI,keamanan sistem AI
+26,"Privacy, governance and responsible AI",AI,privasi & tata kelola AI
+27,Workplace and system operating modes,AI,mode operasi sistem AI
+28,Foundation-model behavior and failure modes,AI,perilaku & kegagalan foundation model
+29,Prompting and context management,AI,prompting & konteks LLM
+30,"Agents, tools, and orchestration",AI,agen & orkestrasi AI
+31,"Retrieval, knowledge, and grounding",AI,retrieval & grounding AI
+32,"Model selection, adaptation, and inference",ML,pemilihan & inferensi model
+33,Data quality and labeling operations,ML,kualitas data untuk ML
+34,"Feature, dataset, and pipeline engineering",ML,fitur & pipeline data ML
+35,Training workflows and experiment management,ML,alur pelatihan & eksperimen ML
+36,"Evaluation, testing, and benchmarking",ML,evaluasi & benchmark ML
+37,Production serving and release engineering,ML,serving produksi ML
+38,"Observability, reliability, and incident response",ML,observabilitas sistem ML
+39,"Scalability, performance, and cost engineering",ML,skalabilitas & biaya ML
+40,"Cloud, containers, and platform operations",ML,operasi platform cloud ML
+41,Distributed systems and messaging,ML,sistem terdistribusi & messaging ML
+42,Security and adversarial threats,AI,keamanan & ancaman AI
+43,"Privacy, access, and secrets management",AI,privasi & akses sistem AI
+44,"Responsible AI, safety, and governance",AI,AI bertanggung jawab & tata kelola
+45,Human factors and product experience,AI,faktor manusia & produk AI
+46,Software engineering and codebase practices,ML,rekayasa perangkat lunak ML
+47,"Search, ranking, and recommendation systems",AI,pencarian & rekomendasi AI
+48,"Computer vision, speech, and multimodal production",AI,"produksi CV, suara & multimodal"
+49,"Edge, embedded, robotics, and real-time AI",AI,"edge, robotika & AI real-time"
+50,Organizational delivery and industrial practice,AI & ML,delivery organisasi AI/ML
+51,"Data Science — Statistika, Probabilitas & Inferensi",Data Science,
+52,"Data Science — Eksplorasi, Persiapan & Alur Kerja",Data Science,
+53,Data Analytics — Praktik BI & Analitik,Data Analytics,
+54,"Data Analytics — Metrik, Dimensi & Lapisan Semantik",Data Analytics,
+55,"Data Engineering — Arsitektur, Penyimpanan & Pemodelan",Data Engineering,
+56,"Data Engineering — Pergerakan, Integrasi & Tata Kelola",Data Engineering,
+57,Data Engineering — Alat & Platform,Data Engineering,
