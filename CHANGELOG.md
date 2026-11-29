@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.4.1 — 2026-11-29 (duplikasi "Istilah (Istilah)" di contoh baris 07)
+
+Perbaikan lanjutan dari temuan 29 November 2026 malam, diterapkan di Space
+lalu di-deploy utuh ke GitHub (`index.html` diganti seluruhnya):
+
+- **Teks ganda "X (X)" di contoh baris 07 hilang.** 685 contoh berbahasa
+  Inggris memakai pola "a team applies {istilah} ({kepanjangan})", dan
+  untuk istilah yang kepanjangannya sama persis dengan namanya hasilnya
+  dobel — mis. "Data poisoning (Data poisoning)" (No. 826), termasuk
+  kasus bersarang "Bias (Statistical Bias) (Bias (Statistical Bias))".
+  Kurung yang redundan dihapus dari data contoh; kepanjangan akronim yang
+  memang informatif tidak disentuh ("AI (Artificial Intelligence)",
+  "F1 (F1 Score)"). 0 duplikasi "X (X)" tersisa di semua field teks.
+  Contoh Bahasa Indonesia tidak memiliki pola ini.
+
+Data tetap 1.410 istilah, 62 kategori.
+
 ## v1.4 — 2026-11-29 (buku tetap terbuka setelah refresh, label "Example" ganda)
 
 Dua perbaikan dari audit 29 November 2026 malam, diterapkan di Space lalu

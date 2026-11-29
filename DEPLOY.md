@@ -80,6 +80,11 @@ Tambahkan record ini di penyedia DNS domain (tempat `sigitadi.id` dibeli):
    sampul harus tetap tampil. Buka spec-sheet No. 1 (AI) dalam mode EN,
    baris 07 Operational Context: "Example:" harus muncul tepat sekali,
    bukan dua kali.
+9. Cek revisi v1.4.1: buka spec-sheet No. 826 (Data poisoning) dalam
+   mode EN, baris 07: contoh harus berbunyi "a team applies Data
+   poisoning in real AI work..." — tanpa "(Data poisoning)" kedua.
+   "AI (Artificial Intelligence)" di No. 1 harus tetap ada (kepanjangan
+   yang informatif tidak dihapus).
 
 ## 5. Update konten setelah live
 
