@@ -75,6 +75,11 @@ Tambahkan record ini di penyedia DNS domain (tempat `sigitadi.id` dibeli):
    (isi 301 + Buka → RAG); di Kuis Cepat, jawaban benar hijau dan belum
    tepat merah, kotak "Jawaban benar" tetap tampil walau pilihan diganti,
    dan soal pertama menanyakan spec-sheet terakhir yang dibuka.
+8. Cek revisi v1.4: buka buku, lalu refresh halaman — buku harus tetap
+   terbuka di isi (bukan kembali ke sampul); tutup buku, refresh —
+   sampul harus tetap tampil. Buka spec-sheet No. 1 (AI) dalam mode EN,
+   baris 07 Operational Context: "Example:" harus muncul tepat sekali,
+   bukan dua kali.
 
 ## 5. Update konten setelah live
 

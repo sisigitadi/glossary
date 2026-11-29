@@ -1,5 +1,25 @@
 # Changelog
 
+## v1.4 — 2026-11-29 (buku tetap terbuka setelah refresh, label "Example" ganda)
+
+Dua perbaikan dari audit 29 November 2026 malam, diterapkan di Space lalu
+di-deploy utuh ke GitHub (`index.html` diganti seluruhnya):
+
+1. **Buku tidak lagi menutup saat refresh.** Status buka buku sebenarnya
+   sudah disimpan setiap kali buku dibuka/ditutup, tapi tidak pernah
+   dibaca kembali saat halaman dimuat — init selalu memaksa sampul.
+   Sekarang status tersimpan itu dipulihkan saat load: kalau buku sedang
+   terbuka saat refresh, halaman langsung kembali ke isi buku (posisi
+   terakhir); kalau memang ditutup, sampul tetap tampil seperti biasa.
+2. **Label "Example" ganda di spec-sheet baris 07 hilang.** 1.226 teks
+   contoh berbahasa Inggris sudah diawali "Example: " di dalam datanya,
+   lalu label baris 07 menambahkan "Example:" sekali lagi. Akses data
+   contoh kini membersihkan awalan "Example:"/"Contoh:" saat ditampilkan,
+   jadi label muncul tepat sekali — perbaikan yang sama berlaku di
+   flashcard. Isi contoh tidak diubah.
+
+Data tetap 1.410 istilah, 62 kategori.
+
 ## v1.3 — 2026-11-29 (navigasi, kursor, lompat nomor, kuis kontekstual)
 
 Tujuh revisi UX dari audit 29 November 2026, diterapkan di Space lalu

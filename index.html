@@ -558,7 +558,7 @@ var pita=new Set(lsGet('glosarium-pita-v3',[]));
 var catatan=lsGet('glosarium-catatan-v3',{});
 var pref=lsGet('glosarium-preferensi-v3',{});
 function detectLang(){var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||navigator.userLanguage||''];for(var i=0;i<ls.length;i++){var l=String(ls[i]||'').toLowerCase();if(l.indexOf('en')===0)return 'en';if(l.indexOf('id')===0||l.indexOf('in')===0)return 'id'}return 'id'}
-var state={lang:(pref.lang==='id'||pref.lang==='en')?pref.lang:detectLang(),paper:pref.paper||'ruled',plain:!!pref.plain,bookOpen:false,q:'',domain:'',type:'',letter:'',catId:null,page:0,catPage:0,pitaPage:0,tocPage:0,mode:'indeks',bookIdx:pref.bookIdx||0,bookPage:pref.bookPage||0,lastScroll:0,detailNo:null,contextNo:null,animating:false};
+var state={lang:(pref.lang==='id'||pref.lang==='en')?pref.lang:detectLang(),paper:pref.paper||'ruled',plain:!!pref.plain,bookOpen:!!pref.bookOpen,q:'',domain:'',type:'',letter:'',catId:null,page:0,catPage:0,pitaPage:0,tocPage:0,mode:'indeks',bookIdx:pref.bookIdx||0,bookPage:pref.bookPage||0,lastScroll:0,detailNo:null,contextNo:null,animating:false};
 var saveTimer=null;
 function savePref(){pref={lang:state.lang,paper:state.paper,plain:state.plain,bookOpen:state.bookOpen,bookIdx:state.bookIdx,bookPage:state.bookPage};lsSet('glosarium-preferensi-v3',pref)}
 function savePita(){lsSet('glosarium-pita-v3',Array.from(pita));updateSavedCounts()}
@@ -573,7 +573,7 @@ function catName(c){return state.lang==='en'?c.name_en:(c.name_id||c.name_en)}
 function catReason(c){return state.lang==='en'?(c.domain_reason_en||c.domain_reason||''):(c.domain_reason||'')}
 function arti(e){return state.lang==='en'?(e.arti_en||e.definition_en||e.arti_id):e.arti_id}
 function konteks(e){return state.lang==='en'?(e.konteks_en||e.konteks_id):e.konteks_id}
-function contoh(e){return state.lang==='en'?(e.contoh_en||e.contoh_id):e.contoh_id}
+function contoh(e){var s=state.lang==='en'?(e.contoh_en||e.contoh_id):e.contoh_id;return String(s==null?'':s).replace(/^(?:Example|Contoh)\s*:\s+/i,'')}
 function full(e){return state.lang==='en'?(e.full_en||e.full_id):(e.full_id||e.full_en)}
 function typeName(e){return state.lang==='en'?TYPE_EN[e.type]||e.type:TYPE_ID[e.type]||e.type}
 function srcName(e){if(!e.source)return t('handbookSrc');if(e.no>=1227)return t('newSrc')+' · '+e.source;return e.source}
@@ -953,8 +953,7 @@ $('cmOk').addEventListener('click',function(){pita=new Set();catatan={};try{loca
 document.body.classList.toggle('plain',state.plain);
 $('plainToggle').checked=state.plain;
 document.querySelectorAll('#paperSeg button').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-paper')===state.paper))});
-state.bookOpen=false;
-showCover();
+if(state.bookOpen){showApp()}else{showCover()}
 applyLang();setMode('indeks');showStorageWarn();
 })();
 </script>
