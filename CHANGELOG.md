@@ -1,5 +1,51 @@
 # Changelog
 
+## v1.5 — 2026-11-29 (audit total: template EN, konteks ganda, ejaan, kuis, legenda sumber; 2.738.784 byte)
+
+Audit total seluruh kode ID & EN (laporan:
+`workspace/research_notes/glosarium-audit-total/audit-total.md`, fix list
+`fix-list.json`, script penerapan `apply_template_fixes.py` — semua temuan
+dihitung dengan script, bukan sampel):
+
+- **T1 — contoh EN 1.226 entri lama ditulis ulang dari template yang
+  kaku.** Template lama "a team applies X … checks the outcome against
+  their goal." diganti "a team {uses|applies} {istilah} in real-world
+  {bidang} work and checks the result." — kata kerja per jenis istilah
+  (`uses` kecuali Method), "real-world" yang natural, klausa filler
+  dihapus. 12 contoh terburuk ditulis tangan natural (No. 826 Data
+  poisoning, 889 Automation bias, 1059 NaN, 809 Offset, 870 Transparency,
+  857 Pseudonymization, 122 TN, 208 EP, 541 Hallucination, 678 Data
+  leakage, 551 Concept drift, 548 Catastrophic forgetting).
+- **T2 — konteks EN baris 07 tidak lagi mengulang definisi baris 06.**
+  "Used in {kategori} work. {arti}" menjadi "Used in {kategori}." —
+  definisi sudah tampil di baris 06.
+- **D3 — ejaan UK diseragamkan ke US** (87 hit, 46 entri: analyse→analyze,
+  modelling→modeling, organisation→organization, visualisation→
+  visualization, dst.). **D1/D2/D4** — typo "lewat lewat" (No. 165),
+  "Experts experts" (No. 208), urutan kata terbalik (No. 1388).
+  **D7** — field `category_id_name` basi disinkron (kat. 59 & 61).
+  **D8a** — source No. 1152 "G5*"→"G5".
+- **D8b — legenda kode sumber baris 08** ditambahkan di Sampul Dalam
+  (ID & EN): G, G1–G9, K-*, IBM-C, IBM-KS, Az, DC — kode yang selama ini
+  tampil tanpa penjelasan. Pemisah legenda memakai ": " (0 em dash di
+  seluruh file, sesuai aturan).
+- **D10 — soal kuis tidak lagi membocorkan jawaban.** Soal hanya
+  menampilkan istilah (tanpa kepanjangan); kepanjangan tetap tampil di
+  kotak jawaban setelah menjawab.
+- **D11 — refresh memulihkan posisi baca.** `detailNo` dan halaman indeks
+  ikut disimpan/dipulihkan — refresh dari spec-sheet kembali ke
+  spec-sheet yang sama, bukan ke Indeks.
+- **D12/D16 — nomor diseragamkan 4 digit** ("No. 0301" di indeks dan
+  spec-sheet); kolom "Lompat ke No." menolak input non-angka seperti
+  "301abc".
+- **D9 — string UI:** kapitalisasi legAI/legML konsisten, coverTitle EN
+  "Glossary: …", catsIntro EN tanpa "now", stempel BARU/NEW mengikuti
+  bahasa aktif, key i18n mati (headSub, specExample) dihapus.
+
+Data tetap 1.410 istilah, 62 kategori. Isi Indonesia tidak berubah.
+Diverifikasi dari export: 0 template lama, 0 duplikasi "X (X)", 0 konteks
+2-kalimat, 0 ejaan UK, 0 em dash, 0 field kosong, 0 full_id != full_en.
+
 ## v1.4.1 — 2026-11-29 (duplikasi "Istilah (Istilah)" di contoh baris 07)
 
 Perbaikan lanjutan dari temuan 29 November 2026 malam, diterapkan di Space

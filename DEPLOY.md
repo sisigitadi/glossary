@@ -85,6 +85,17 @@ Tambahkan record ini di penyedia DNS domain (tempat `sigitadi.id` dibeli):
    poisoning in real AI work..." — tanpa "(Data poisoning)" kedua.
    "AI (Artificial Intelligence)" di No. 1 harus tetap ada (kepanjangan
    yang informatif tidak dihapus).
+10. Cek revisi v1.5: buka spec-sheet No. 826 mode EN — contoh harus
+    berbunyi "a team finds poisoned samples in its training data after
+    the deployed model starts misclassifying certain inputs."; No. 1
+    baris 07 harus "Used in Core AI and learning paradigms." (satu
+    kalimat, tanpa ulangan definisi) dan contohnya "a team uses AI
+    (Artificial Intelligence) in real-world AI & ML work and checks the
+    result."; buka spec-sheet lalu refresh — harus kembali ke spec-sheet
+    yang sama; di Kuis Cepat soal hanya menampilkan istilah tanpa
+    kepanjangan; "Lompat ke No." dengan "301abc" harus ditolak; legenda
+    kode sumber (G, G1–G9, K-*, IBM, Az, DC) harus tampil di Sampul
+    Dalam; nomor indeks harus 4 digit ("No. 0301").
 
 ## 5. Update konten setelah live
 
