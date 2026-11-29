@@ -96,6 +96,16 @@ Tambahkan record ini di penyedia DNS domain (tempat `sigitadi.id` dibeli):
     kepanjangan; "Lompat ke No." dengan "301abc" harus ditolak; legenda
     kode sumber (G, G1–G9, K-*, IBM, Az, DC) harus tampil di Sampul
     Dalam; nomor indeks harus 4 digit ("No. 0301").
+11. Cek revisi v1.6: buka spec-sheet No. 2 (ML) mode EN, baris 07 —
+    konteks harus kalimat natural tentang model dilatih dari data
+    historis lalu dipakai memprediksi/mengelompokkan data baru (bukan
+    "Used in ... work."), dan contohnya tentang bank menilai risiko
+    gagal bayar pinjaman; No. 826 baris 07 harus menjelaskan penyerang
+    memasukkan data palsu; "Example:" di baris 07 harus muncul tepat
+    sekali; No. 104 arti_en harus "HDBSCAN extends density-based
+    clustering across multiple density levels...". Tidak boleh ada lagi
+    kalimat "a team uses X in real-world ... work and checks the
+    result." di mana pun.
 
 ## 5. Update konten setelah live
 

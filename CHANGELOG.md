@@ -1,5 +1,36 @@
 # Changelog
 
+## v1.6 — 2026-11-29 (konteks & contoh EN natural per entri, bukan template; 2.865.916 byte)
+
+Menjawab temuan Sigit bahwa konteks EN v1.5 masih terlalu pendek dan
+contohnya masih mengulang "a team uses...". Perbaikan template v1.5 memang
+hanya darurat; v1.6 menulis ulang sungguhan:
+
+- **1.226 konteks EN dan 1.226 contoh EN ditulis natural per entri**,
+  diterjemahkan satu per satu dari teks Indonesia yang memang spesifik
+  per entri (median konteks 20 kata, sebelumnya 5–6 kata). 0 kalimat yang
+  sama berulang, 0 fragmen template ("a team uses/applies", "checks the
+  result", "in real-world"), 0 konteks diawali template pendek
+  "Used in {kategori}." — mis. No. 2 ML: "A bank uses ML to judge
+  whether a loan application is at risk of defaulting, based on data
+  from previous applications."; No. 826 Data poisoning: konteks
+  menjelaskan penyerang memasukkan data palsu, contohnya tim menemukan
+  sampel beracun setelah model salah klasifikasi.
+- **Awalan "Example:" di data dibersihkan** — label ditambahkan oleh
+  kode saat render (baris 07), jadi tampil tepat sekali; konsisten dengan
+  184 entri Section IV yang tidak disentuh sama sekali.
+- **Tiga kesalahan sumber yang ditemukan saat penulisan ulang:**
+  No. 104 HDBSCAN `arti_en` kacau ("Noise Extends density clustering…")
+  ditulis ulang; No. 622 Base model contohnya menyebut "Foundation
+  model" → "Base model" (ID + EN); No. 681 Training run `konteks_id`
+  mengandung kata nyasar "Span" → dihapus.
+- Aturan tetap dijaga: istilah kanonis Inggris tidak diterjemahkan,
+  ejaan US, 0 em dash, 0 duplikasi "X (X)", 0 field kosong.
+
+Data tetap 1.410 istilah, 62 kategori. Laporan penulisan ulang:
+`workspace/research_notes/glosarium-natural-en/rewrite-report.md`,
+dataset `entries_fixed_v16.json` (ditambah 3 koreksi sumber di atas).
+
 ## v1.5 — 2026-11-29 (audit total: template EN, konteks ganda, ejaan, kuis, legenda sumber; 2.738.784 byte)
 
 Audit total seluruh kode ID & EN (laporan:
