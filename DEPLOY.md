@@ -52,16 +52,22 @@ Tambahkan record ini di penyedia DNS domain (tempat `sigitadi.id` dibeli):
 
 1. Buka https://glossary.sigitadi.id — sampul "Catatan Lapangan · Edisi Lengkap"
    harus muncul, dengan pemilih ID/EN dan © sigitadi.id - 2026.
-   Di sampul harus terlihat **logo** (buku memo kraft huruf G) dan judul
-   dengan nama lengkap "Artificial Intelligence, Machine Learning" —
-   bukan singkatan "AI, ML". Logo yang sama tampil di header setelah
-   buku dibuka, dan judul header ikut berubah saat bahasa diganti ID/EN.
+   Judul sampul dan header memakai nama lengkap
+   "Artificial Intelligence, Machine Learning" — bukan singkatan "AI, ML".
+   Sejak v1.2 **logo tidak lagi tampil** di sampul maupun header (dihapus
+   atas permintaan Sigit agar layout bersih); logo hanya tersisa sebagai
+   favicon dan gambar OG preview.
 2. Buka buku, cari `RAG`, `Data Mesh`, dan `Semantic Layer` — ketiganya harus
    membuka spec sheet.
 3. Cek penghitung "Menampilkan X dari 1.410".
 4. Pasang satu pita, tulis satu catatan, tutup tab, buka lagi — pita dan
    catatan harus masih ada (localStorage).
 5. Ganti bahasa ke EN di sampul — seluruh UI harus berubah ke Inggris.
+6. Cek pencarian berperingkat (v1.2): `rag` → RAG No. 301 pertama
+   (bukan posisi 16); `fine tuning` tanpa tanda hubung → 7 hasil dengan
+   Fine-tuning No. 627 pertama; `Pembelajaran Mendalam` → tepat 1 hasil,
+   DL No. 3. Istilah kanonis tetap Inggris di mode ID (DL = Deep Learning,
+   bukan "Pembelajaran Mendalam").
 
 ## 5. Update konten setelah live
 

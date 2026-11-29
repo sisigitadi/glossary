@@ -1,5 +1,47 @@
 # Changelog
 
+## v1.2 — 2026-11-29 (hapus logo, perbaikan terjemahan istilah, revisi pencarian)
+
+Tiga putaran revisi di 29 November 2026, semua diterapkan di Space lalu
+di-deploy utuh ke GitHub (`index.html` diganti seluruhnya setiap kali):
+
+- **Hapus logo (commit d5c0bd2, 07:09 WIB).** Logo dihapus dari sampul
+  dan header agar layout bersih dan rapi. `logo.png`, favicon, dan
+  `og-image.png` tetap ada di repo (ikon tab & preview berbagi saja).
+  Terverifikasi: 0× `logo.png` / `cover-logo` / `brand-logo` di
+  `index.html` dan di situs live.
+- **Perbaikan terjemahan istilah (commit b633efc, 07:41 WIB).** Audit
+  menyeluruh seluruh 1.410 entri menemukan 1.299 entri (92%) dengan
+  istilah kanonis Inggris yang ikut diterjemahkan ke Bahasa Indonesia
+  di mode ID — total 1.593 perbaikan: 554 kepanjangan akronim (DL
+  "Pembelajaran Mendalam" → Deep Learning, ML → Machine Learning, NLP
+  → Natural Language Processing), 715 glos istilah (Headless, Idempotency),
+  14 glos dalam kurung, 7 nama kategori, 1 string UI, 314 sebutan istilah
+  di dalam kalimat. Aturan yang ditetapkan: istilah teknis kanonis tetap
+  dalam bahasa Inggris di ID maupun EN; hanya definisi, konteks, dan
+  contoh yang diterjemahkan. Istilah baku Indonesia dipertahankan
+  (Gudang Data, Basis Data, Simpangan Baku, Validasi Silang). Bentuk
+  Indonesia lama disimpan sebagai alias pencarian tersembunyi (`alias_id`),
+  dan baris 02 spec-sheet disembunyikan bila kepanjangan sama dengan
+  istilahnya (663 entri). Dataset `entries_all_v3.json` disinkronkan ulang
+  dari data Space (versi lamanya kedaluwarsa). Laporan audit:
+  `research_notes/glosarium-istilah-rancu/` (`report.md`, `fix-list.json`).
+- **Revisi metode pencarian (commit berikut, 29 Nov 2026).** Audit:
+  pencarian lama adalah substring polos tanpa peringkat — "rag" memberi
+  53 hasil dengan RAG No. 301 di posisi 16, dan "fine tuning" tanpa tanda
+  hubung memberi 0 hasil. Revisi: indeks pencarian ternormalisasi (huruf
+  kecil, diakritik dan tanda hubung diseragamkan), kueri dipecah per kata
+  dengan urutan bebas, hasil diurutkan per 9 tingkat relevansi (istilah
+  persis dulu). Terverifikasi dengan harness independen terhadap 1.410
+  entri: "rag" → 21 hasil, RAG No. 301 pertama; "fine tuning" →
+  7 hasil, Fine-tuning No. 627 pertama; "Pembelajaran Mendalam" → tepat
+  1 hasil, DL No. 3; "machine learning model" → 5 hasil. Metode
+  didokumentasikan di panel Cara Memakai (ID & EN) dan sebagai komentar
+  metode di kode (`normText`, `searchScore`, `SEARCH_IDX`).
+
+File yang berubah di v1.2: `index.html` (tiga kali, utuh setiap kali),
+`CHANGELOG.md`, `DEPLOY.md`. Data tetap 1.410 istilah, 62 kategori.
+
 ## v1.1 — 2026-11-28 (audit & revisi deploy GitHub)
 
 Temuan audit: `index.html` di GitHub (`main`) ternyata masih build lama —
