@@ -68,6 +68,13 @@ Tambahkan record ini di penyedia DNS domain (tempat `sigitadi.id` dibeli):
    Fine-tuning No. 627 pertama; `Pembelajaran Mendalam` → tepat 1 hasil,
    DL No. 3. Istilah kanonis tetap Inggris di mode ID (DL = Deep Learning,
    bukan "Pembelajaran Mendalam").
+7. Cek revisi v1.3: menu Unduh tidak ada lagi di Buku 48; spec-sheet
+   punya tombol Sebelumnya/Berikutnya di atas dan bawah; hover di baris
+   indeks menampilkan kursor pointer; pager Indeks tidak melompat ke
+   atas halaman; kolom "Lompat ke istilah No." terpisah dari pencarian
+   (isi 301 + Buka → RAG); di Kuis Cepat, jawaban benar hijau dan belum
+   tepat merah, kotak "Jawaban benar" tetap tampil walau pilihan diganti,
+   dan soal pertama menanyakan spec-sheet terakhir yang dibuka.
 
 ## 5. Update konten setelah live
 

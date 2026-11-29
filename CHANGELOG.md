@@ -1,5 +1,38 @@
 # Changelog
 
+## v1.3 — 2026-11-29 (navigasi, kursor, lompat nomor, kuis kontekstual)
+
+Tujuh revisi UX dari audit 29 November 2026, diterapkan di Space lalu
+di-deploy utuh ke GitHub (`index.html` diganti seluruhnya):
+
+1. **Menu Unduh dihilangkan.** Tombol "Unduh Buku Ini (48 istilah)" di
+   Buku 48 dihapus total (tombol, teks, fungsi, string ID/EN). Ekspor/
+   impor catatan & pita tetap ada karena itu pengelolaan data tersimpan.
+2. **Tombol Sebelum / Selanjutnya di spec-sheet.** Setiap lembar istilah
+   kini punya "← Istilah Sebelumnya · No. X" dan "No. Y · Istilah
+   Berikutnya →" di atas dan di bawah lembar (mis. dari RAG No. 301 ke
+   ANNS No. 302).
+3. **Kursor hover.** Semua elemen yang bisa diklik menampilkan kursor
+   penunjuk saat hover (10 aturan `cursor: pointer`), termasuk baris
+   indeks (plus underline istilah saat hover).
+4. **Posisi scroll Index dipertahankan.** Pager Indeks (Sebelum/
+   Selanjutnya) tidak lagi melompat ke atas halaman — tampilan tetap
+   di daftar Indeks pada halaman yang dibuka.
+5. **"Ke No." diperjelas.** Kotak lompat nomor dipisah dari kotak
+   pencarian menjadi kolom berlabel "Lompat ke istilah No.",
+   placeholder 1–1410, tombol "Buka →", dan pesan panduan untuk nomor
+   di luar rentang (mis. isi 301 + Buka → spec-sheet RAG No. 301).
+6. **Kuis: warna jawaban dibedakan.** Jawaban benar hijau, belum tepat
+   merah, dan kotak "Jawaban benar" tetap tampil walau pilihan
+   diganti-ganti (skor dihitung dari jawaban pertama).
+7. **Kuis nyambung dengan konteks.** Soal Kuis Cepat pertama menanyakan
+   spec-sheet terakhir yang dibuka (dengan label konteksnya, pengecoh
+   dari kategori yang sama), berikutnya mengikuti saringan Indeks atau
+   Buku yang dipilih.
+
+Perilaku baru didokumentasikan di panel Cara Memakai (how1, how6, how7,
+ID & EN). Data tetap 1.410 istilah, 62 kategori.
+
 ## v1.2 — 2026-11-29 (hapus logo, perbaikan terjemahan istilah, revisi pencarian)
 
 Tiga putaran revisi di 29 November 2026, semua diterapkan di Space lalu

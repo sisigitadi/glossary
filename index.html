@@ -156,6 +156,31 @@ tr.ed-pick:hover td{background:rgba(196,154,108,.16)}
 .sd-term{background:none;border:0;padding:0;margin:0;color:var(--sky-text);text-decoration:underline;text-underline-offset:3px;font:inherit;text-align:left;cursor:pointer;min-height:32px}
 .sheet{cursor:pointer}
 .sheet:hover{background:rgba(196,154,108,.10)}
+/* affordance: semua yang bisa diklik menunjukkan kursor penunjuk saat hover */
+.row{cursor:pointer}
+.row:hover .term{text-decoration:underline;text-underline-offset:3px}
+[role="button"]{cursor:pointer}
+label.btn{cursor:pointer}
+select.booksel{cursor:pointer}
+.chip{cursor:pointer}
+/* navigasi antar spec-sheet (Sebelumnya / Berikutnya di lembar detail) */
+.spec-nav{display:flex;gap:8px;align-items:stretch;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.spec-nav .btn{flex:1 1 170px}
+.spec-nav .btn.spec-back{flex:0 1 auto}
+@media(max-width:640px){.spec-nav .btn{flex:1 1 100%}.spec-nav .btn.spec-back{flex:1 1 100%}}
+/* kontrol lompat ke nomor istilah di toolbar */
+.jumpbox{display:flex;gap:6px;align-items:center}
+.jump-label{font-family:Jost,sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+#jumpMsg{flex:1 1 100%;font-size:13.5px;color:#B3261E;margin:0;font-weight:600}
+/* kuis: benar = hijau, belum tepat = merah, jawaban benar selalu tampil */
+#quizOpts .btn.opt-right{border-color:#1E6B2E;background:#E4F0DA;color:#143D17;box-shadow:inset 0 0 0 1.5px #1E6B2E}
+#quizOpts .btn.opt-wrong{border-color:#B3261E;background:#F9E4DC;color:#6E130C;box-shadow:inset 0 0 0 1.5px #B3261E}
+.opt-tag{display:inline-block;margin-left:8px;font-family:Jost,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;border:1.6px solid currentColor;border-radius:3px;padding:0 6px;vertical-align:middle;white-space:nowrap}
+#quizFb.fb-ok{color:#1E6B2E}
+#quizFb.fb-no{color:#B3261E}
+.quiz-answer{border:1.5px solid #1E6B2E;background:#EAF3E0;color:#143D17;padding:10px 12px;margin-top:4px}
+.quiz-answer strong{font-family:Jost,sans-serif;letter-spacing:.04em}
+
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(27,23,18,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
 .modal.open{display:flex}
@@ -302,9 +327,13 @@ footer.site .credit a{font-size:13.5px}
   <div class="toolbar-in">
     <div class="searchbox">
       <input id="q" type="search" data-i18n-ph="searchPh" placeholder="Cari di Indeks: ketik istilah, kepanjangan, atau arti…  ( / atau Ctrl+K )" aria-label="Cari di Indeks" data-i18n-aria="ariaSearch">
-      <input id="nojump" type="number" min="1" max="1410" style="width:92px;min-height:44px;border:1.5px solid var(--ink);padding:6px" data-i18n-ph="noPh" placeholder="No." aria-label="Lompat ke nomor" data-i18n-aria="ariaJump">
-      <button class="btn" id="goNo" type="button" data-i18n="go">Ke No.</button>
+      </div>
+    <div class="jumpbox">
+      <label class="jump-label" for="nojump" data-i18n="jumpLabel">Lompat ke istilah No.</label>
+      <input id="nojump" type="number" min="1" max="1410" style="width:92px;min-height:44px;border:1.5px solid var(--ink);padding:6px" data-i18n-ph="noPh" placeholder="1–1410" aria-label="Nomor istilah, 1 sampai 1410" data-i18n-aria="ariaJump">
+      <button class="btn" id="goNo" type="button" data-i18n="go">Buka →</button>
     </div>
+    <p id="jumpMsg" role="alert" hidden></p>
     <div class="langseg" role="group" aria-label="Bahasa / Language">
       <button type="button" id="langId" aria-pressed="true">ID</button>
       <button type="button" id="langEn" aria-pressed="false">EN</button>
@@ -337,11 +366,13 @@ footer.site .credit a{font-size:13.5px}
         <div>
           <h3 data-i18n="howTo">Cara memakai buku ini</h3>
           <ul>
-            <li data-i18n="how1">Cari lewat “Cari di Indeks”, rel A–Z, atau lompat No. 1–1410.</li>
+            <li data-i18n="how1">Cari lewat “Cari di Indeks”, rel A–Z, atau kolom “Lompat ke istilah No.” (isi 1–1410, lalu tekan Buka).</li>
             <li data-i18n="how2">Klik istilah untuk membuka spec-sheet 01–09.</li>
             <li data-i18n="how3">Selipkan pita (🔖) dan tulis Catatan Pinggir, keduanya tersimpan.</li>
             <li data-i18n="how4">Mode Buku 48: geser halaman dengan tombol, swipe, atau panah ← →.</li>
             <li data-i18n="how5">Ganti bahasa ID / EN kapan saja di toolbar atas.</li>
+            <li data-i18n="how6">Di spec-sheet, tombol Istilah Sebelumnya / Istilah Berikutnya (di atas dan di bawah lembar) berpindah langsung ke spec-sheet tetangganya.</li>
+            <li data-i18n="how7">Kuis Cepat mengambil soal dari bagian yang sedang kamu pakai: spec-sheet terakhir yang dibuka, saringan Indeks, atau Buku yang dipilih. Pilihan benar berwarna hijau dan yang belum tepat merah; jawaban benar tetap tampil walau pilihan diganti-ganti, dan skor dihitung dari jawaban pertamamu.</li>
           </ul>
           <div class="warn" id="storageWarn" role="alert"></div>
           <p style="font-size:14.5px;margin-top:10px"><strong data-i18n="persistTitle">Tersimpan di browser ini.</strong> <span data-i18n="persistText">Catatan dan pita tersimpan di browser ini dan tetap ada saat kamu tutup dan buka lagi.</span></p>
@@ -414,10 +445,6 @@ footer.site .credit a{font-size:13.5px}
       <button class="btn" id="bookOpenDetail" type="button" data-i18n="openSpec">Buka Spec-sheet Halaman Ini</button>
       <button class="btn" id="bookNext" type="button" data-i18n="nextPageBtn">Halaman Berikutnya →</button>
     </div>
-    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn" id="printBook" type="button" data-i18n="printBook">Unduh Buku Ini (48 istilah)</button>
-      <span style="font-size:14px;align-self:center" data-i18n="printNote">Tombol ini mengunduh buku yang sedang dipilih sebagai satu file HTML, bisa dibuka atau dicetak dari perangkatmu kapan saja.</span>
-    </div>
     <div id="tocEl" style="margin-top:16px"></div>
     <div class="mini-pager no-print">
       <button class="btn" id="tocPrev" type="button" data-i18n="prev">← Sebelumnya</button>
@@ -450,9 +477,11 @@ footer.site .credit a{font-size:13.5px}
   <div id="view-kuis" hidden>
     <section class="panel"><div class="panel-body" style="padding:22px 16px">
       <p class="mono" id="quizScore" style="font-size:13.5px"></p>
+      <p class="mono" id="quizCtx" style="font-size:13px;color:var(--ink-soft);margin:2px 0 0"></p>
       <h2 id="quizQ" style="font-size:21px"></h2>
       <div id="quizOpts" style="display:grid;gap:8px;margin-top:12px"></div>
       <p id="quizFb" style="min-height:24px;font-weight:600"></p>
+      <div id="quizAnswer" class="quiz-answer" hidden></div>
       <button class="btn primary" id="quizNext" type="button" data-i18n="nextQ">Soal Berikutnya</button>
       <button class="btn" id="quizOpen" type="button" data-i18n="quizOpen" hidden>Lihat Spec-sheet Istilah Ini</button>
     </div></section>
@@ -513,8 +542,8 @@ var byNo={}; ENTS.forEach(function(e){byNo[e.no]=e});
 var catById={}; CATS.forEach(function(c){catById[c.id]=c});
 
 var I18N={
-id:{coverKicker:"Catatan Lapangan · Edisi Lengkap",coverTitle:"Glosarium Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering",coverSub:"1.410 istilah dalam Bahasa Indonesia & Inggris: arti, konteks operasional, dan contoh pakai sehari-hari. Disusun seperti buku memo: spec-sheet bernomor, edisi & stempel, pita penanda, catatan pinggir.",coverStamp:"Edisi 1.410 istilah<br>62 kategori · 6 bidang",coverMeta:"No. 0001–1410 · Buku 48 istilah",openBook:"Buka Buku",langLabel:"Bahasa",langAuto:"Bahasa awal mengikuti setelan browser / perangkatmu. Pilih di sini, dan bisa diganti lagi kapan saja di toolbar.",closeBook:"Tutup Buku",headTitle:"Glosarium Catatan Lapangan · Artificial Intelligence, Machine Learning, DS, DA & DE",headDesc:"1.410 istilah Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering: arti, konteks operasional, dan contoh sehari-hari dalam Bahasa Indonesia & Inggris.",headSub:"1.410 istilah: 1.000 AI/ML asli, 226 DS/DA/DE, dan 184 istilah baru hasil riset mendalam (Google ML Glossary, KDnuggets, IBM, Azure, The Data Community).",searchPh:"Cari di Indeks: ketik istilah, kepanjangan, atau arti…  ( / atau Ctrl+K )",noPh:"No.",go:"Ke No.",myRibbons:"Pita Saya",filterTitle:"Saring & Tampilan",fieldLabel:"Bidang",typeLabel:"Jenis",clearCat:"✕ Lihat Semua (1410)",paperLabel:"Kertas:",paperRuled:"Bergaris",paperDots:"Titik-titik",paperPlainOpt:"Polos",plainPaper:"Kertas Polos",insideCover:"Sampul Dalam",collapse:"Tutup",expand:"Buka",howTo:"Cara memakai buku ini",how1:"Cari lewat “Cari di Indeks”, rel A–Z, atau lompat No. 1–1410. Pencarian mengurutkan istilah yang persis sama lebih dulu, mencocokkan kata per kata dengan urutan bebas, dan tidak peka tanda hubung: “fine tuning” menemukan Fine-tuning, dan nama Indonesia lama seperti “Pembelajaran Mendalam” tetap menemukan DL.",how2:"Klik istilah untuk membuka spec-sheet 01–09.",how3:"Selipkan pita (🔖) dan tulis Catatan Pinggir, keduanya tersimpan.",how4:"Mode Buku 48: geser halaman dengan tombol, swipe, atau panah ← →.",how5:"Ganti bahasa ID / EN kapan saja di toolbar atas.",persistTitle:"Tersimpan di browser ini.",persistText:"Catatan dan pita tersimpan di browser ini dan tetap ada saat kamu tutup dan buka lagi.",savedCounts:"Tersimpan:",exportBtn:"Ekspor Catatan & Pita (JSON)",importBtn:"Impor",clearBtn:"Hapus Semua Data Tersimpan",legend:"Legenda stempel & bidang",legAI:"Artificial Intelligence & sistem AI",legML:"Machine learning & pelatihan model",legDS:"Data Science",legDA:"Data Analytics",legDE:"Data Engineering",legNew:"184 istilah baru No. 1227–1410 (Kategori 58–62)",analyticsBox:"Kotak referensi: 4 jenis analitik",an1t:"Deskriptif",an1:"apa yang sudah terjadi?",an2t:"Diagnostik",an2:"kenapa itu terjadi?",an3t:"Prediktif",an3:"apa yang mungkin terjadi?",an4t:"Preskriptif",an4:"apa yang sebaiknya dilakukan?",editionTable:"Tabel edisi",pickHint:"Klik stempel bidang atau baris edisi untuk menyaring indeks · klik nama jenis analitik untuk membuka spec-sheet istilahnya.",tabIndex:"Indeks",tabBook:"Buku 48",tabQuiz:"Kuis Cepat",tabCats:"Kategori",prev:"← Sebelumnya",next:"Berikutnya →",pickBook:"Pilih buku:",prevPageBtn:"← Halaman Sebelumnya",nextPageBtn:"Halaman Berikutnya →",openSpec:"Buka Spec-sheet Halaman Ini",printBook:"Unduh Buku Ini (48 istilah)",printNote:"Tombol ini mengunduh buku yang sedang dipilih sebagai satu file HTML, bisa dibuka atau dicetak dari perangkatmu kapan saja.",meaning:"Arti",context:"Konteks Operasional",example:"Contoh",reveal:"Lihat Arti",nextCard:"Kartu Berikutnya",fcOpen:"Buka Spec-sheet Kartu Ini",quizOpen:"Lihat Spec-sheet Istilah Ini",nextQ:"Soal Berikutnya",catsIntro:"62 kategori, setiap kategori kini berlabel bidang. Klik kategori untuk memfilter indeks.",backIndex:"← Kembali ke Indeks",confirmTitle:"Hapus semua data tersimpan?",confirmText:"Semua pita dan catatan pinggir yang tersimpan di browser ini akan dihapus. Tindakan ini tidak bisa dibatalkan.",cancel:"Batal",confirmDelete:"Ya, Hapus",credit:"Terinspirasi sistem buku memo Field Notes",showing:"Menampilkan",of:"dari",all:"Semua",book:"Buku",page:"Hal.",of48:"dari 48",firstPage:"Sudah di halaman pertama buku ini.",lastPage:"Sudah di halaman terakhir buku ini.",specTerm:"Istilah",specAlso:"Juga Dikenal",specField:"Bidang",specEdition:"Edisi / Kategori",specType:"Jenis",specMeaning:"Arti",specContext:"Konteks Operasional",specExample:"Contoh",specSource:"Sumber",marginNotes:"Catatan Pinggir",notePh:"Tulis catatanmu untuk istilah ini…",noteSaved:"Catatan tersimpan otomatis di browser ini.",backBtn:"← Kembali",quizQPre:"Apa arti istilah ini?",correct:"Benar!",wrong:"Belum tepat. Jawaban benar:",score:"Skor",emptyPita:"Belum ada pita. Klik 🔖 pada istilah untuk menyelipkannya di sini.",storageBlocked:"Penyimpanan browser diblokir di sesi ini, pita & catatan hanya tersimpan selama halaman ini dibuka.",importOk:"Impor selesai. Pita & catatan diperbarui.",importBad:"Berkas impor tidak valid.",toc:"Daftar isi buku ini",catTerms:"istilah",catAbbr:"Kat.",edCats:"kat.",legNewStamp:"BARU",noResults:"Tidak ada istilah yang cocok dengan saringan ini.",ribbonAria:"Pita No.",panelCounts:"1.410 istilah · 62 kategori",seeAlso:"Lihat Juga",ariaSearch:"Cari di Indeks",ariaJump:"Lompat ke nomor",ariaFilterPanel:"Filter dan tampilan",ariaFieldFilter:"Filter bidang",ariaTypeFilter:"Filter jenis",ariaFlashRibbon:"Pita flashcard",handbookSrc:"The AI Engineer's Handbook v2.0 (2026)",newSrc:"Riset mendalam 2026"},
-en:{coverKicker:"Field Notes · Complete Edition",coverTitle:"Glossary of Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering",coverSub:"1,410 terms in Indonesian & English: meaning, operational context, and everyday examples. Built like a memo book: numbered spec-sheets, editions & stamps, bookmark ribbons, margin notes.",coverStamp:"1,410-term edition<br>62 categories · 6 fields",coverMeta:"No. 0001–1410 · 48-term books",openBook:"Open the Book",langLabel:"Language",langAuto:"Starts in your browser / device language. Pick here, and change it anytime in the toolbar.",closeBook:"Close the Book",headTitle:"Field Notes Glossary · Artificial Intelligence, Machine Learning, DS, DA & DE",headDesc:"1,410 terms in Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering: meaning, operational context, and everyday examples in Indonesian & English.",headSub:"1,410 terms: the original 1,000 AI/ML, 226 DS/DA/DE, and 184 new terms from deep research (Google ML Glossary, KDnuggets, IBM, Azure, The Data Community).",searchPh:"Search the Index: type a term, expansion, or meaning…  ( / or Ctrl+K )",noPh:"No.",go:"Go to No.",myRibbons:"My Ribbons",filterTitle:"Filter & Display",fieldLabel:"Field",typeLabel:"Type",clearCat:"✕ Show All (1410)",paperLabel:"Paper:",paperRuled:"Ruled",paperDots:"Dot grid",paperPlainOpt:"Plain",plainPaper:"Plain Paper",insideCover:"Inside Cover",collapse:"Collapse",expand:"Expand",howTo:"How to use this book",how1:"Search via “Search the Index”, the A–Z rail, or jump to No. 1–1410. Search ranks exact terms first, matches word by word in any order, and ignores hyphens: “fine tuning” finds Fine-tuning, and older Indonesian names still find their term.",how2:"Click a term to open its 01–09 spec-sheet.",how3:"Slip in a ribbon (🔖) and write Margin Notes, both are saved.",how4:"48-Term Book mode: turn pages with the buttons, swipe, or the ← → arrow keys.",how5:"Switch ID / EN any time from the top toolbar.",persistTitle:"Saved in this browser.",persistText:"Notes and ribbons are saved in this browser and stay there when you close and reopen the page.",savedCounts:"Saved:",exportBtn:"Export Notes & Ribbons (JSON)",importBtn:"Import",clearBtn:"Delete All Saved Data",legend:"Stamp & field legend",legAI:"Artificial intelligence & AI systems",legML:"Machine learning & model training",legDS:"Data Science",legDA:"Data Analytics",legDE:"Data Engineering",legNew:"184 new terms No. 1227–1410 (Categories 58–62)",analyticsBox:"Reference box: 4 types of analytics",an1t:"Descriptive",an1:"what happened?",an2t:"Diagnostic",an2:"why did it happen?",an3t:"Predictive",an3:"what might happen?",an4t:"Prescriptive",an4:"what should we do?",editionTable:"Edition table",pickHint:"Click a field stamp or edition row to filter the index · click an analytics type name to open that term's spec-sheet.",tabIndex:"Index",tabBook:"Book of 48",tabQuiz:"Quick Quiz",tabCats:"Categories",prev:"← Previous",next:"Next →",pickBook:"Choose a book:",prevPageBtn:"← Previous Page",nextPageBtn:"Next Page →",openSpec:"Open This Page's Spec-sheet",printBook:"Download This Book (48 terms)",printNote:"This button downloads the selected book as a single HTML file, open or print it from your device any time.",meaning:"Meaning",context:"Operational Context",example:"Example",reveal:"Show Meaning",nextCard:"Next Card",fcOpen:"Open This Card's Spec-sheet",quizOpen:"View This Term's Spec-sheet",nextQ:"Next Question",catsIntro:"62 categories, every category now carries a field label. Click a category to filter the index.",backIndex:"← Back to Index",confirmTitle:"Delete all saved data?",confirmText:"All ribbons and margin notes saved in this browser will be deleted. This cannot be undone.",cancel:"Cancel",confirmDelete:"Yes, Delete",credit:"Inspired by the Field Notes memo-book system",showing:"Showing",of:"of",all:"All",book:"Book",page:"Page",of48:"of 48",firstPage:"Already on the first page of this book.",lastPage:"Already on the last page of this book.",specTerm:"Term",specAlso:"Also Known As",specField:"Field",specEdition:"Edition / Category",specType:"Type",specMeaning:"Meaning",specContext:"Operational Context",specExample:"Example",specSource:"Source",marginNotes:"Margin Notes",notePh:"Write your note for this term…",noteSaved:"Notes save automatically in this browser.",backBtn:"← Back",quizQPre:"What does this term mean?",correct:"Correct!",wrong:"Not quite. The correct answer:",score:"Score",emptyPita:"No ribbons yet. Click 🔖 on a term to slip it in here.",storageBlocked:"Browser storage is blocked in this session, ribbons & notes are kept only while this page stays open.",importOk:"Import complete. Ribbons & notes updated.",importBad:"That import file is not valid.",toc:"Contents of this book",catTerms:"terms",catAbbr:"Cat.",edCats:"cats.",legNewStamp:"NEW",noResults:"No terms match this filter.",ribbonAria:"Ribbon No.",panelCounts:"1,410 terms · 62 categories",seeAlso:"See Also",ariaSearch:"Search the Index",ariaJump:"Jump to a number",ariaFilterPanel:"Filter and display",ariaFieldFilter:"Field filter",ariaTypeFilter:"Type filter",ariaFlashRibbon:"Flashcard ribbon",handbookSrc:"The AI Engineer's Handbook v2.0 (2026)",newSrc:"Deep research 2026"}
+id:{coverKicker:"Catatan Lapangan · Edisi Lengkap",coverTitle:"Glosarium Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering",coverSub:"1.410 istilah dalam Bahasa Indonesia & Inggris: arti, konteks operasional, dan contoh pakai sehari-hari. Disusun seperti buku memo: spec-sheet bernomor, edisi & stempel, pita penanda, catatan pinggir.",coverStamp:"Edisi 1.410 istilah<br>62 kategori · 6 bidang",coverMeta:"No. 0001–1410 · Buku 48 istilah",openBook:"Buka Buku",langLabel:"Bahasa",langAuto:"Bahasa awal mengikuti setelan browser / perangkatmu. Pilih di sini, dan bisa diganti lagi kapan saja di toolbar.",closeBook:"Tutup Buku",headTitle:"Glosarium Catatan Lapangan · Artificial Intelligence, Machine Learning, DS, DA & DE",headDesc:"1.410 istilah Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering: arti, konteks operasional, dan contoh sehari-hari dalam Bahasa Indonesia & Inggris.",headSub:"1.410 istilah: 1.000 AI/ML asli, 226 DS/DA/DE, dan 184 istilah baru hasil riset mendalam (Google ML Glossary, KDnuggets, IBM, Azure, The Data Community).",searchPh:"Cari di Indeks: ketik istilah, kepanjangan, atau arti…  ( / atau Ctrl+K )",noPh:"1–1410",go:"Buka →",jumpLabel:"Lompat ke istilah No.",jumpInvalid:"Nomor harus antara 1 dan 1410. Contoh: ketik 301 lalu tekan Buka.",prevTerm:"← Istilah Sebelumnya",nextTerm:"Istilah Berikutnya →",answerLabel:"Jawaban benar:",yourPickTag:"Pilihanmu",correctTag:"Jawaban benar",quizFromAll:"Soal dari seluruh glosarium",quizFromFilter:"Soal dari hasil saringan Indeks saat ini",quizFromBook:"Soal dari Buku 48 yang sedang dipilih",quizFromTerm:"Soal dari spec-sheet yang terakhir dibuka",how6:"Di spec-sheet, tombol Istilah Sebelumnya / Istilah Berikutnya (di atas dan di bawah lembar) berpindah langsung ke spec-sheet tetangganya.",how7:"Kuis Cepat mengambil soal dari bagian yang sedang kamu pakai: spec-sheet terakhir yang dibuka, saringan Indeks, atau Buku yang dipilih. Pilihan benar berwarna hijau dan yang belum tepat merah; jawaban benar tetap tampil walau pilihan diganti-ganti, dan skor dihitung dari jawaban pertamamu.",myRibbons:"Pita Saya",filterTitle:"Saring & Tampilan",fieldLabel:"Bidang",typeLabel:"Jenis",clearCat:"✕ Lihat Semua (1410)",paperLabel:"Kertas:",paperRuled:"Bergaris",paperDots:"Titik-titik",paperPlainOpt:"Polos",plainPaper:"Kertas Polos",insideCover:"Sampul Dalam",collapse:"Tutup",expand:"Buka",howTo:"Cara memakai buku ini",how1:"Cari lewat “Cari di Indeks”, rel A–Z, atau kolom “Lompat ke istilah No.”: isi nomor 1–1410 lalu tekan Buka untuk langsung membuka spec-sheet nomor itu. Pencarian mengurutkan istilah yang persis sama lebih dulu, mencocokkan kata per kata dengan urutan bebas, dan tidak peka tanda hubung: “fine tuning” menemukan Fine-tuning, dan nama Indonesia lama seperti “Pembelajaran Mendalam” tetap menemukan DL.",how2:"Klik istilah untuk membuka spec-sheet 01–09.",how3:"Selipkan pita (🔖) dan tulis Catatan Pinggir, keduanya tersimpan.",how4:"Mode Buku 48: geser halaman dengan tombol, swipe, atau panah ← →.",how5:"Ganti bahasa ID / EN kapan saja di toolbar atas.",persistTitle:"Tersimpan di browser ini.",persistText:"Catatan dan pita tersimpan di browser ini dan tetap ada saat kamu tutup dan buka lagi.",savedCounts:"Tersimpan:",exportBtn:"Ekspor Catatan & Pita (JSON)",importBtn:"Impor",clearBtn:"Hapus Semua Data Tersimpan",legend:"Legenda stempel & bidang",legAI:"Artificial Intelligence & sistem AI",legML:"Machine learning & pelatihan model",legDS:"Data Science",legDA:"Data Analytics",legDE:"Data Engineering",legNew:"184 istilah baru No. 1227–1410 (Kategori 58–62)",analyticsBox:"Kotak referensi: 4 jenis analitik",an1t:"Deskriptif",an1:"apa yang sudah terjadi?",an2t:"Diagnostik",an2:"kenapa itu terjadi?",an3t:"Prediktif",an3:"apa yang mungkin terjadi?",an4t:"Preskriptif",an4:"apa yang sebaiknya dilakukan?",editionTable:"Tabel edisi",pickHint:"Klik stempel bidang atau baris edisi untuk menyaring indeks · klik nama jenis analitik untuk membuka spec-sheet istilahnya.",tabIndex:"Indeks",tabBook:"Buku 48",tabQuiz:"Kuis Cepat",tabCats:"Kategori",prev:"← Sebelumnya",next:"Berikutnya →",pickBook:"Pilih buku:",prevPageBtn:"← Halaman Sebelumnya",nextPageBtn:"Halaman Berikutnya →",openSpec:"Buka Spec-sheet Halaman Ini",meaning:"Arti",context:"Konteks Operasional",example:"Contoh",reveal:"Lihat Arti",nextCard:"Kartu Berikutnya",fcOpen:"Buka Spec-sheet Kartu Ini",quizOpen:"Lihat Spec-sheet Istilah Ini",nextQ:"Soal Berikutnya",catsIntro:"62 kategori, setiap kategori kini berlabel bidang. Klik kategori untuk memfilter indeks.",backIndex:"← Kembali ke Indeks",confirmTitle:"Hapus semua data tersimpan?",confirmText:"Semua pita dan catatan pinggir yang tersimpan di browser ini akan dihapus. Tindakan ini tidak bisa dibatalkan.",cancel:"Batal",confirmDelete:"Ya, Hapus",credit:"Terinspirasi sistem buku memo Field Notes",showing:"Menampilkan",of:"dari",all:"Semua",book:"Buku",page:"Hal.",of48:"dari 48",firstPage:"Sudah di halaman pertama buku ini.",lastPage:"Sudah di halaman terakhir buku ini.",specTerm:"Istilah",specAlso:"Juga Dikenal",specField:"Bidang",specEdition:"Edisi / Kategori",specType:"Jenis",specMeaning:"Arti",specContext:"Konteks Operasional",specExample:"Contoh",specSource:"Sumber",marginNotes:"Catatan Pinggir",notePh:"Tulis catatanmu untuk istilah ini…",noteSaved:"Catatan tersimpan otomatis di browser ini.",backBtn:"← Kembali",quizQPre:"Apa arti istilah ini?",correct:"Benar!",wrong:"Belum tepat.",score:"Skor",emptyPita:"Belum ada pita. Klik 🔖 pada istilah untuk menyelipkannya di sini.",storageBlocked:"Penyimpanan browser diblokir di sesi ini, pita & catatan hanya tersimpan selama halaman ini dibuka.",importOk:"Impor selesai. Pita & catatan diperbarui.",importBad:"Berkas impor tidak valid.",toc:"Daftar isi buku ini",catTerms:"istilah",catAbbr:"Kat.",edCats:"kat.",legNewStamp:"BARU",noResults:"Tidak ada istilah yang cocok dengan saringan ini.",ribbonAria:"Pita No.",panelCounts:"1.410 istilah · 62 kategori",seeAlso:"Lihat Juga",ariaSearch:"Cari di Indeks",ariaJump:"Nomor istilah, 1 sampai 1410",ariaFilterPanel:"Filter dan tampilan",ariaFieldFilter:"Filter bidang",ariaTypeFilter:"Filter jenis",ariaFlashRibbon:"Pita flashcard",handbookSrc:"The AI Engineer's Handbook v2.0 (2026)",newSrc:"Riset mendalam 2026"},
+en:{coverKicker:"Field Notes · Complete Edition",coverTitle:"Glossary of Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering",coverSub:"1,410 terms in Indonesian & English: meaning, operational context, and everyday examples. Built like a memo book: numbered spec-sheets, editions & stamps, bookmark ribbons, margin notes.",coverStamp:"1,410-term edition<br>62 categories · 6 fields",coverMeta:"No. 0001–1410 · 48-term books",openBook:"Open the Book",langLabel:"Language",langAuto:"Starts in your browser / device language. Pick here, and change it anytime in the toolbar.",closeBook:"Close the Book",headTitle:"Field Notes Glossary · Artificial Intelligence, Machine Learning, DS, DA & DE",headDesc:"1,410 terms in Artificial Intelligence, Machine Learning, Data Science, Data Analytics & Data Engineering: meaning, operational context, and everyday examples in Indonesian & English.",headSub:"1,410 terms: the original 1,000 AI/ML, 226 DS/DA/DE, and 184 new terms from deep research (Google ML Glossary, KDnuggets, IBM, Azure, The Data Community).",searchPh:"Search the Index: type a term, expansion, or meaning…  ( / or Ctrl+K )",noPh:"1–1410",go:"Open →",jumpLabel:"Jump to term No.",jumpInvalid:"Number must be between 1 and 1,410. Example: type 301, then press Open.",prevTerm:"← Previous Term",nextTerm:"Next Term →",answerLabel:"Correct answer:",yourPickTag:"Your pick",correctTag:"Correct answer",quizFromAll:"Questions from the whole glossary",quizFromFilter:"Questions from your current Index filter",quizFromBook:"Questions from the Book of 48 you selected",quizFromTerm:"Question from the last spec-sheet you opened",how6:"On a spec-sheet, the Previous Term / Next Term buttons (above and below the sheet) jump straight to the neighbouring spec-sheet.",how7:"The Quick Quiz draws questions from the part you are using: the last spec-sheet you opened, your Index filter, or the selected Book. Correct picks turn green and not-quite picks turn red; the correct answer stays on screen even if you change your pick, and your score counts your first answer.",myRibbons:"My Ribbons",filterTitle:"Filter & Display",fieldLabel:"Field",typeLabel:"Type",clearCat:"✕ Show All (1410)",paperLabel:"Paper:",paperRuled:"Ruled",paperDots:"Dot grid",paperPlainOpt:"Plain",plainPaper:"Plain Paper",insideCover:"Inside Cover",collapse:"Collapse",expand:"Expand",howTo:"How to use this book",how1:"Search via “Search the Index”, the A–Z rail, or the “Jump to term No.” box: enter a number from 1–1410 and press Open to go straight to that spec-sheet. Search ranks exact terms first, matches word by word in any order, and ignores hyphens: “fine tuning” finds Fine-tuning, and older Indonesian names still find their term.",how2:"Click a term to open its 01–09 spec-sheet.",how3:"Slip in a ribbon (🔖) and write Margin Notes, both are saved.",how4:"48-Term Book mode: turn pages with the buttons, swipe, or the ← → arrow keys.",how5:"Switch ID / EN any time from the top toolbar.",persistTitle:"Saved in this browser.",persistText:"Notes and ribbons are saved in this browser and stay there when you close and reopen the page.",savedCounts:"Saved:",exportBtn:"Export Notes & Ribbons (JSON)",importBtn:"Import",clearBtn:"Delete All Saved Data",legend:"Stamp & field legend",legAI:"Artificial intelligence & AI systems",legML:"Machine learning & model training",legDS:"Data Science",legDA:"Data Analytics",legDE:"Data Engineering",legNew:"184 new terms No. 1227–1410 (Categories 58–62)",analyticsBox:"Reference box: 4 types of analytics",an1t:"Descriptive",an1:"what happened?",an2t:"Diagnostic",an2:"why did it happen?",an3t:"Predictive",an3:"what might happen?",an4t:"Prescriptive",an4:"what should we do?",editionTable:"Edition table",pickHint:"Click a field stamp or edition row to filter the index · click an analytics type name to open that term's spec-sheet.",tabIndex:"Index",tabBook:"Book of 48",tabQuiz:"Quick Quiz",tabCats:"Categories",prev:"← Previous",next:"Next →",pickBook:"Choose a book:",prevPageBtn:"← Previous Page",nextPageBtn:"Next Page →",openSpec:"Open This Page's Spec-sheet",meaning:"Meaning",context:"Operational Context",example:"Example",reveal:"Show Meaning",nextCard:"Next Card",fcOpen:"Open This Card's Spec-sheet",quizOpen:"View This Term's Spec-sheet",nextQ:"Next Question",catsIntro:"62 categories, every category now carries a field label. Click a category to filter the index.",backIndex:"← Back to Index",confirmTitle:"Delete all saved data?",confirmText:"All ribbons and margin notes saved in this browser will be deleted. This cannot be undone.",cancel:"Cancel",confirmDelete:"Yes, Delete",credit:"Inspired by the Field Notes memo-book system",showing:"Showing",of:"of",all:"All",book:"Book",page:"Page",of48:"of 48",firstPage:"Already on the first page of this book.",lastPage:"Already on the last page of this book.",specTerm:"Term",specAlso:"Also Known As",specField:"Field",specEdition:"Edition / Category",specType:"Type",specMeaning:"Meaning",specContext:"Operational Context",specExample:"Example",specSource:"Source",marginNotes:"Margin Notes",notePh:"Write your note for this term…",noteSaved:"Notes save automatically in this browser.",backBtn:"← Back",quizQPre:"What does this term mean?",correct:"Correct!",wrong:"Not quite.",score:"Score",emptyPita:"No ribbons yet. Click 🔖 on a term to slip it in here.",storageBlocked:"Browser storage is blocked in this session, ribbons & notes are kept only while this page stays open.",importOk:"Import complete. Ribbons & notes updated.",importBad:"That import file is not valid.",toc:"Contents of this book",catTerms:"terms",catAbbr:"Cat.",edCats:"cats.",legNewStamp:"NEW",noResults:"No terms match this filter.",ribbonAria:"Ribbon No.",panelCounts:"1,410 terms · 62 categories",seeAlso:"See Also",ariaSearch:"Search the Index",ariaJump:"Term number, 1 to 1410",ariaFilterPanel:"Filter and display",ariaFieldFilter:"Field filter",ariaTypeFilter:"Type filter",ariaFlashRibbon:"Flashcard ribbon",handbookSrc:"The AI Engineer's Handbook v2.0 (2026)",newSrc:"Deep research 2026"}
 };
 var DOMAINS=["AI","ML","AI & ML","Data Science","Data Analytics","Data Engineering"];
 var TYPES=["Concept","Method","Tool","Metric","Dataset"];
@@ -529,7 +558,7 @@ var pita=new Set(lsGet('glosarium-pita-v3',[]));
 var catatan=lsGet('glosarium-catatan-v3',{});
 var pref=lsGet('glosarium-preferensi-v3',{});
 function detectLang(){var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||navigator.userLanguage||''];for(var i=0;i<ls.length;i++){var l=String(ls[i]||'').toLowerCase();if(l.indexOf('en')===0)return 'en';if(l.indexOf('id')===0||l.indexOf('in')===0)return 'id'}return 'id'}
-var state={lang:(pref.lang==='id'||pref.lang==='en')?pref.lang:detectLang(),paper:pref.paper||'ruled',plain:!!pref.plain,bookOpen:false,q:'',domain:'',type:'',letter:'',catId:null,page:0,catPage:0,pitaPage:0,tocPage:0,mode:'indeks',bookIdx:pref.bookIdx||0,bookPage:pref.bookPage||0,lastScroll:0,detailNo:null,animating:false};
+var state={lang:(pref.lang==='id'||pref.lang==='en')?pref.lang:detectLang(),paper:pref.paper||'ruled',plain:!!pref.plain,bookOpen:false,q:'',domain:'',type:'',letter:'',catId:null,page:0,catPage:0,pitaPage:0,tocPage:0,mode:'indeks',bookIdx:pref.bookIdx||0,bookPage:pref.bookPage||0,lastScroll:0,detailNo:null,contextNo:null,animating:false};
 var saveTimer=null;
 function savePref(){pref={lang:state.lang,paper:state.paper,plain:state.plain,bookOpen:state.bookOpen,bookIdx:state.bookIdx,bookPage:state.bookPage};lsSet('glosarium-preferensi-v3',pref)}
 function savePita(){lsSet('glosarium-pita-v3',Array.from(pita));updateSavedCounts()}
@@ -681,12 +710,18 @@ function bindRows(root){
 }
 function togglePita(no){if(pita.has(no))pita.delete(no);else pita.add(no);savePita();if(state.mode==='indeks')renderList();else if(state.mode==='pita')renderPita();else if(state.mode==='buku')renderBook('');else if(state.mode==='flash')drawFlash();if(state.detailNo===no)renderDetail(no,false)}
 /* ---------- detail ---------- */
-function openDetail(no){state.lastScroll=window.scrollY;state.detailNo=no;setMode('detail');renderDetail(no,true);var v=$('view-detail');if(v&&v.scrollIntoView)v.scrollIntoView({block:'start'})}
+function openDetail(no){state.lastScroll=window.scrollY;state.detailNo=no;state.contextNo=no;setMode('detail');renderDetail(no,true);var v=$('view-detail');if(v&&v.scrollIntoView)v.scrollIntoView({block:'start'})}
+function specNavHtml(no){
+  var p=no>1?no-1:null,n=no<ENTS.length?no+1:null;
+  return '<nav class="spec-nav no-print" aria-label="Spec-sheet"><button class="btn spec-back" type="button" data-detail-back="1">'+t('backBtn')+'</button>'
+  +'<button class="btn" type="button" data-specnav="'+(p||'')+'"'+(p?'':' disabled')+'>'+t('prevTerm')+(p?' \u00b7 No. '+p:'')+'</button>'
+  +'<button class="btn" type="button" data-specnav="'+(n||'')+'"'+(n?'':' disabled')+'>'+(n?'No. '+n+' \u00b7 ':'')+t('nextTerm')+'</button></nav>';
+}
 function renderDetail(no,anim){
   var e=byNo[no];if(!e)return;var c=catById[e.category_id];
   var see=ENTS.filter(function(x){return x.category_id===e.category_id&&x.no!==no}).slice(0,4);
   var note=catatan[no]||'';
-  $('view-detail').innerHTML='<button class="btn no-print" id="detailBack" type="button">'+t('backBtn')+'</button>'
+  $('view-detail').innerHTML=specNavHtml(no)
   +'<article class="spec'+(anim?' detail-anim':'')+'"><div class="spec-head"><div><div class="kicker">SPEC-SHEET · No. '+String(no).padStart(4,'0')+' · '+t('book')+' '+Math.ceil(no/48)+' · '+t('page')+' '+(((no-1)%48)+1)+' '+t('of48')+'</div><h2>'+esc(e.term)+'</h2>'+(full(e)===e.term?'':'<div style="color:var(--ink-soft)">'+esc(full(e))+'</div>')+'</div><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end"><span class="dom-badge '+domClass(e.domain)+'" style="font-size:13px;padding:5px 10px">'+esc(badgeText(e.domain))+'</span>'+(no>=1227?'<span class="legend-stamp st-ds">BARU · NEW</span>':'')+'<button class="ribbon-btn'+(pita.has(no)?' on':'')+'" type="button" id="detailRibbon" aria-pressed="'+pita.has(no)+'">🔖</button></div></div>'
   +'<div class="spec-grid"><div class="spec-main paper-'+state.paper+'">'
   +specRow('01',t('specTerm'),esc(e.term))
@@ -698,8 +733,9 @@ function renderDetail(no,anim){
   +'<div class="spec-row"><span class="k">07 · '+t('specContext')+'</span><span>'+esc(konteks(e))+'<br><em>'+t('example')+':</em> '+esc(contoh(e))+'</span></div>'
   +specRow('08',t('specSource'),esc(srcName(e)))
   +(see.length?specRow('09',t('seeAlso'),see.map(function(s){return '<button type="button" class="sd-term" data-see="'+s.no+'">'+esc(s.term)+'</button>'}).join(', ')):'')
-  +'</div><aside class="margin-col"><h3 class="lbl" style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-top:0">'+t('marginNotes')+'</h3><p class="hand">'+(state.lang==='en'?'Field note: check this term against your own project example.':'Catatan lapangan: cocokkan istilah ini dengan contoh proyekmu sendiri.')+'</p><label class="lbl" style="font-size:12.5px;font-weight:600" for="noteTa">'+t('marginNotes')+' · No. '+no+'</label><textarea id="noteTa" placeholder="'+esc(t('notePh'))+'">'+esc(note)+'</textarea><p style="font-size:13px;color:var(--ink-soft)">'+t('noteSaved')+'</p></aside></div></article>';
-  $('detailBack').addEventListener('click',function(){state.detailNo=null;setMode(state.prevMode||'indeks');setTimeout(function(){window.scrollTo({top:state.lastScroll})},30)});
+  +'</div><aside class="margin-col"><h3 class="lbl" style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-top:0">'+t('marginNotes')+'</h3><p class="hand">'+(state.lang==='en'?'Field note: check this term against your own project example.':'Catatan lapangan: cocokkan istilah ini dengan contoh proyekmu sendiri.')+'</p><label class="lbl" style="font-size:12.5px;font-weight:600" for="noteTa">'+t('marginNotes')+' · No. '+no+'</label><textarea id="noteTa" placeholder="'+esc(t('notePh'))+'">'+esc(note)+'</textarea><p style="font-size:13px;color:var(--ink-soft)">'+t('noteSaved')+'</p></aside></div></article>'+specNavHtml(no);
+  document.querySelectorAll('[data-detail-back]').forEach(function(b){b.addEventListener('click',function(){state.detailNo=null;setMode(state.prevMode||'indeks');setTimeout(function(){window.scrollTo({top:state.lastScroll})},30)})});
+  document.querySelectorAll('[data-specnav]').forEach(function(b){b.addEventListener('click',function(){var tg=parseInt(b.getAttribute('data-specnav'),10);if(tg>=1&&tg<=ENTS.length)openDetail(tg)})});
   $('detailRibbon').addEventListener('click',function(){togglePita(no)});
   $('noteTa').addEventListener('input',function(ev){var v=ev.target.value;if(v.trim())catatan[no]=v;else delete catatan[no];saveCatatan()});
   document.querySelectorAll('[data-see]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();openDetail(parseInt(a.getAttribute('data-see'),10))})});
@@ -711,7 +747,7 @@ function setMode(m){
   state.mode=m;
   ['indeks','detail','buku','flash','kuis','kategori','pita'].forEach(function(v){$('view-'+v).hidden=v!==m});
   document.querySelectorAll('.mode-tab').forEach(function(tb){tb.setAttribute('aria-selected',String(tb.getAttribute('data-mode')===m))});
-  if(m==='indeks')renderList();if(m==='buku')renderBook('');if(m==='kategori')renderCats();if(m==='pita')renderPita();if(m==='flash')newFlash();if(m==='kuis')newQuiz();
+  if(m==='indeks')renderList();if(m==='buku')renderBook('');if(m==='kategori')renderCats();if(m==='pita')renderPita();if(m==='flash')newFlash();if(m==='kuis'){if(state.contextNo&&quiz.lastCtx!==state.contextNo)quiz.ctxPending=true;newQuiz()}
 }
 /* ---------- book 48 ---------- */
 var BOOKS=[];for(var i=0;i<ENTS.length;i+=48)BOOKS.push(ENTS.slice(i,i+48));
@@ -750,13 +786,6 @@ function turnPage(dir){
   setTimeout(function(){state.bookPage+=dir*step;state.animating=false;sp.style.opacity='1';renderBook(dir>0?'next':'prev')},reducedMotion()?30:300);
 }
 function reducedMotion(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}
-function buildPrintBook(){
-  var book=BOOKS[state.bookIdx];
-  var rows=book.map(function(e){return '<div style="border:1.5px solid #1B1712;margin-top:10px;padding:12px"><strong>No. '+e.no+' · '+esc(e.term)+'</strong>'+(full(e)===e.term?'':' · '+esc(full(e)))+'<br>'+esc(e.domain)+' · '+t('catAbbr')+' '+e.category_id+'<br>'+esc(arti(e))+'<br><em>'+esc(contoh(e))+'</em></div>'}).join('');
-  var doc='<!DOCTYPE html><html lang="'+state.lang+'"><head><meta charset="UTF-8"><title>'+t('book')+' '+(state.bookIdx+1)+'</title></head><body style="font-family:Georgia,serif;max-width:760px;margin:24px auto;padding:0 16px;color:#1B1712"><h2>'+t('book')+' '+(state.bookIdx+1)+'</h2>'+rows+'</body></html>';
-  var blob=new Blob([doc],{type:'text/html'});var url=URL.createObjectURL(blob);
-  var a=document.createElement('a');a.href=url;a.download='buku-48-'+(state.bookIdx+1)+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000);
-}
 /* ---------- cats / pita ---------- */
 function renderCats(){
   var per=10;var pages=Math.max(1,Math.ceil(CATS.length/per));if(state.catPage>=pages)state.catPage=pages-1;if(state.catPage<0)state.catPage=0;
@@ -776,19 +805,69 @@ function renderPita(){
   bindRows($('pitaList'));
 }
 /* ---------- flash & quiz ---------- */
-var fcNo=null,fcShown=false,quiz={no:null,score:0,total:0,answered:false};
+var fcNo=null,fcShown=false,quiz={no:null,score:0,total:0,answered:false,used:{},ctxPending:false,lastCtx:null,scopeKey:""};
 function rndEnt(){return ENTS[Math.floor(Math.random()*ENTS.length)]}
-function newFlash(){var e=rndEnt();fcNo=e.no;fcShown=false;drawFlash()}
+function newFlash(){var sc=scopeInfo();var list=sc.list&&sc.list.length?sc.list:ENTS;var e=list[Math.floor(Math.random()*list.length)];fcNo=e.no;fcShown=false;drawFlash()}
 function drawFlash(){var e=byNo[fcNo];$('fcNo').textContent='No. '+e.no+' · '+e.domain+' · '+t('catAbbr')+' '+e.category_id;$('fcTerm').textContent=e.term;$('fcFull').textContent=(full(e)===e.term?'':full(e));$('fcBadge').innerHTML='<span class="dom-badge '+domClass(e.domain)+'">'+esc(badgeText(e.domain))+'</span> <span class="mono" style="font-size:12px">'+t('catAbbr')+' '+e.category_id+' · '+esc(catName(catById[e.category_id]))+'</span>';var rb=$('fcRibbon');rb.classList.toggle('on',pita.has(e.no));rb.setAttribute('aria-pressed',String(pita.has(e.no)));$('fcBack').hidden=!fcShown;if(fcShown){$('fcArti').textContent=arti(e);$('fcKonteks').textContent=konteks(e);$('fcContoh').textContent=contoh(e)}}
+/* Konteks kuis & flashcard: soal diambil dari bagian yang sedang dipakai user.
+   Prioritas ruang lingkup: 1) hasil saringan Indeks yang aktif, 2) Buku 48 yang
+   sedang dipilih bila user datang dari mode Buku, 3) seluruh glosarium.
+   Khusus soal pertama setelah membuka spec-sheet: istilah spec-sheet itu yang
+   ditanyakan. Pengecoh diutamakan dari kategori yang sama dengan istilah soal. */
+function scopeInfo(){
+  var f=filtered();
+  var active=!!(state.catId||state.domain||state.type||state.letter||normText(state.q));
+  if(active&&f.length)return{list:f,label:t('quizFromFilter')+' ('+f.length+')',key:'f'+f.map(function(e){return e.no}).join(',')};
+  if(state.prevMode==='buku'){var b=BOOKS[state.bookIdx]||[];if(b.length)return{list:b,label:t('quizFromBook')+' \u00b7 '+t('book')+' '+(state.bookIdx+1),key:'b'+state.bookIdx}}
+  return{list:ENTS,label:t('quizFromAll')+' ('+(state.lang==='en'?'1,410':'1.410')+')',key:'all'};
+}
+function quizTarget(scope){
+  if(quiz.ctxPending&&state.contextNo&&byNo[state.contextNo]){quiz.ctxPending=false;quiz.lastCtx=state.contextNo;return byNo[state.contextNo]}
+  var pool=scope.list.filter(function(e){return !quiz.used[e.no]});
+  if(!pool.length){quiz.used={};pool=scope.list}
+  if(!pool.length)return rndEnt();
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function quizDistractors(target,scope){
+  var picks=[];var seen={};seen[target.no]=1;
+  function take(list){for(var i=0;i<list.length&&picks.length<3;i++){var e=list[i];if(e&&!seen[e.no]){seen[e.no]=1;picks.push(e)}}}
+  var sameCat=ENTS.filter(function(e){return e.category_id===target.category_id&&e.no!==target.no});sameCat.sort(function(){return Math.random()-.5});take(sameCat);
+  if(picks.length<3){var scoped=scope.list.slice();scoped.sort(function(){return Math.random()-.5});take(scoped)}
+  if(picks.length<3){var sameDom=ENTS.filter(function(e){return e.domain===target.domain});sameDom.sort(function(){return Math.random()-.5});take(sameDom)}
+  while(picks.length<3){var r=rndEnt();if(!seen[r.no]){seen[r.no]=1;picks.push(r)}}
+  return picks;
+}
 function newQuiz(){
-  var e=rndEnt();quiz.no=e.no;quiz.answered=false;
-  var opts=[e];while(opts.length<4){var r=rndEnt();if(!opts.some(function(o){return o.no===r.no}))opts.push(r)}
+  var scope=scopeInfo();
+  if(quiz.scopeKey!==scope.key){quiz.scopeKey=scope.key;quiz.used={}}
+  var e=quizTarget(scope);quiz.no=e.no;quiz.answered=false;quiz.used[e.no]=1;
+  var fromCtx=(quiz.lastCtx===e.no&&state.contextNo===e.no);
+  var opts=[e].concat(quizDistractors(e,scope));
   opts.sort(function(){return Math.random()-.5});
   $('quizScore').textContent=t('score')+': '+quiz.score+' / '+quiz.total;
-  $('quizQ').textContent=t('quizQPre')+'“'+e.term+'”'+(full(e)===e.term?'':' ('+full(e)+')');
-  $('quizFb').textContent='';$('quizOpen').hidden=true;
-  $('quizOpts').innerHTML=opts.map(function(o){return '<button class="btn" type="button" data-opt="'+o.no+'" style="text-align:left">'+esc(arti(o))+'</button>'}).join('');
-  document.querySelectorAll('[data-opt]').forEach(function(b){b.addEventListener('click',function(){if(quiz.answered)return;quiz.answered=true;quiz.total++;var ok=parseInt(b.getAttribute('data-opt'),10)===quiz.no;if(ok)quiz.score++;$('quizFb').textContent=ok?t('correct'):t('wrong')+' '+arti(byNo[quiz.no]);$('quizScore').textContent=t('score')+': '+quiz.score+' / '+quiz.total;$('quizOpen').hidden=false})});
+  $('quizCtx').textContent=(fromCtx?t('quizFromTerm'):scope.label)+' \u00b7 No. '+e.no+' \u00b7 '+t('catAbbr')+' '+e.category_id;
+  $('quizQ').textContent=t('quizQPre')+'\u201c'+e.term+'\u201d'+(full(e)===e.term?'':' ('+full(e)+')');
+  var fb=$('quizFb');fb.textContent='';fb.className='';
+  $('quizAnswer').hidden=true;$('quizAnswer').innerHTML='';$('quizOpen').hidden=true;
+  $('quizOpts').innerHTML=opts.map(function(o){return '<button class="btn quiz-opt" type="button" data-opt="'+o.no+'" style="text-align:left">'+esc(arti(o))+'</button>'}).join('');
+  document.querySelectorAll('[data-opt]').forEach(function(b){b.addEventListener('click',function(){quizPick(b)})});
+}
+/* Skor dihitung dari jawaban PERTAMA. Setelah menjawab, user boleh mengganti
+   pilihan berkali-kali: warna & umpan balik mengikuti pilihan terakhir, pilihan
+   benar selalu ditandai hijau, dan kotak jawaban benar tidak pernah hilang. */
+function quizPick(b){
+  var pick=parseInt(b.getAttribute('data-opt'),10);var correct=byNo[quiz.no];if(!correct)return;
+  if(!quiz.answered){quiz.answered=true;quiz.total++;if(pick===quiz.no)quiz.score++;$('quizScore').textContent=t('score')+': '+quiz.score+' / '+quiz.total;$('quizOpen').hidden=false}
+  document.querySelectorAll('[data-opt]').forEach(function(x){
+    x.classList.remove('opt-right','opt-wrong');
+    var old=x.querySelector('.opt-tag');if(old)old.remove();
+    var n=parseInt(x.getAttribute('data-opt'),10);
+    if(n===quiz.no){x.classList.add('opt-right');var s=document.createElement('span');s.className='opt-tag';s.textContent='\u2713 '+t('correctTag');x.appendChild(s)}
+    else if(n===pick){x.classList.add('opt-wrong');var s2=document.createElement('span');s2.className='opt-tag';s2.textContent='\u2717 '+t('yourPickTag');x.appendChild(s2)}
+  });
+  var fb=$('quizFb');var ok=pick===quiz.no;
+  fb.textContent=ok?t('correct'):t('wrong');fb.className=ok?'fb-ok':'fb-no';
+  var ans=$('quizAnswer');ans.innerHTML='<strong>'+t('answerLabel')+'</strong> '+esc(arti(correct))+' <span class="mono" style="font-size:12.5px">(No. '+correct.no+' \u00b7 '+esc(correct.term)+')</span>';ans.hidden=false;
 }
 /* ---------- cover open/close ---------- */
 function showApp(){$('coverClosed').hidden=true;$('app').hidden=false}
@@ -820,11 +899,13 @@ document.addEventListener('keydown',function(ev){
   if((ev.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))||(ev.ctrlKey&&ev.key.toLowerCase()==='k')){ev.preventDefault();if(state.mode!=='indeks')setMode('indeks');$('q').focus()}
   if(state.mode==='buku'&&state.detailNo==null&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(ev.key==='ArrowRight')turnPage(1);if(ev.key==='ArrowLeft')turnPage(-1)}
 });
-function jumpNo(){var v=parseInt($('nojump').value,10);if(v>=1&&v<=1410)openDetail(v)}
+function jumpNo(){var v=parseInt($('nojump').value,10);var msg=$('jumpMsg');if(v>=1&&v<=ENTS.length){msg.hidden=true;msg.textContent='';$('nojump').removeAttribute('aria-invalid');openDetail(v)}else{msg.textContent=t('jumpInvalid');msg.hidden=false;$('nojump').setAttribute('aria-invalid','true');$('nojump').focus();$('nojump').select()}}
 $('goNo').addEventListener('click',jumpNo);
 $('nojump').addEventListener('keydown',function(ev){if(ev.key==='Enter')jumpNo()});
-$('prevPage').addEventListener('click',function(){if(state.page>0){state.page--;renderList();window.scrollTo({top:0})}});
-$('nextPage').addEventListener('click',function(){state.page++;renderList();window.scrollTo({top:0})});
+$('nojump').addEventListener('input',function(){var msg=$('jumpMsg');msg.hidden=true;msg.textContent='';$('nojump').removeAttribute('aria-invalid')});
+$('prevPage').addEventListener('click',function(){if(state.page>0){state.page--;renderList();scrollToIndex()}});
+function scrollToIndex(){var v=$('view-indeks');if(v&&v.scrollIntoView)v.scrollIntoView({block:'start'})}
+$('nextPage').addEventListener('click',function(){state.page++;renderList();scrollToIndex()});
 document.querySelectorAll('#paperSeg button').forEach(function(b){b.addEventListener('click',function(){state.paper=b.getAttribute('data-paper');document.querySelectorAll('#paperSeg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});savePref();renderList();if(state.mode==='detail'&&state.detailNo)renderDetail(state.detailNo,false);if(state.mode==='buku')renderBook('')})});
 $('plainToggle').addEventListener('change',function(ev){state.plain=ev.target.checked;document.body.classList.toggle('plain',state.plain);savePref()});
 $('sdToggle').addEventListener('click',function(){var body=$('sdBody');var open=body.style.display!=='none';body.style.display=open?'none':'block';this.textContent=open?t('expand'):t('collapse');this.setAttribute('aria-expanded',String(!open))});
@@ -848,7 +929,6 @@ $('bookSel').addEventListener('change',function(ev){state.bookIdx=parseInt(ev.ta
 $('bookPrev').addEventListener('click',function(){turnPage(-1)});
 $('bookNext').addEventListener('click',function(){turnPage(1)});
 $('bookOpenDetail').addEventListener('click',function(){var b=BOOKS[state.bookIdx];openDetail(b[state.bookPage].no)});
-$('printBook').addEventListener('click',buildPrintBook);
 var touchX=null;
 $('spread').addEventListener('touchstart',function(ev){touchX=ev.changedTouches[0].clientX},{passive:true});
 $('spread').addEventListener('touchend',function(ev){if(touchX==null)return;var dx=ev.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(dx)>55)turnPage(dx<0?1:-1)},{passive:true});
